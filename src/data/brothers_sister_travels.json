@@ -1,0 +1,51 @@
+[
+  {
+    "destination": "Australia",
+    "countryCode": "AU",
+    "traveler": "Brother One",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "United Arab Emirates",
+    "countryCode": "AE",
+    "traveler": "Brother One",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Singapore",
+    "countryCode": "SG",
+    "traveler": "Brother One",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Uganda",
+    "countryCode": "UG",
+    "traveler": "Brother Two",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "India",
+    "countryCode": "IN",
+    "traveler": "Brother Two",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Poland",
+    "countryCode": "PL",
+    "traveler": "Brother Two",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Sweden",
+    "countryCode": "SE",
+    "traveler": "Brother Two",
+    "type": "Transit",
+    "visits": 1
+  }
+]

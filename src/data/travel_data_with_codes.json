@@ -1,0 +1,443 @@
+[
+  {
+    "destination": "Algeria",
+    "countryCode": "DZ",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 2
+  },
+  {
+    "destination": "Benin",
+    "countryCode": "BJ",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 3
+  },
+  {
+    "destination": "Burkina Faso",
+    "countryCode": "BF",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Burundi",
+    "countryCode": "BI",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Chad",
+    "countryCode": "TD",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Congo",
+    "countryCode": "CG",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Cote d'ivoire",
+    "countryCode": "",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Djibouti",
+    "countryCode": "DJ",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 10
+  },
+  {
+    "destination": "Egypt",
+    "countryCode": "EG",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 4
+  },
+  {
+    "destination": "Equatorial Guinea",
+    "countryCode": "GQ",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Gabon",
+    "countryCode": "GA",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 3
+  },
+  {
+    "destination": "Gambia",
+    "countryCode": "GM",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Ghana",
+    "countryCode": "GH",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 2
+  },
+  {
+    "destination": "Guinea bissau",
+    "countryCode": "",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Kenya",
+    "countryCode": "KE",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 10
+  },
+  {
+    "destination": "Libya",
+    "countryCode": "LY",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 3
+  },
+  {
+    "destination": "Mozambique",
+    "countryCode": "MZ",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Namibia",
+    "countryCode": "NA",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Nigeria",
+    "countryCode": "NG",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 4
+  },
+  {
+    "destination": "Rwanda",
+    "countryCode": "RW",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 4
+  },
+  {
+    "destination": "Senegal",
+    "countryCode": "SN",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 4
+  },
+  {
+    "destination": "Somalia",
+    "countryCode": "SO",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 4
+  },
+  {
+    "destination": "South Africa",
+    "countryCode": "ZA",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 4
+  },
+  {
+    "destination": "South Sudan",
+    "countryCode": "SS",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 5
+  },
+  {
+    "destination": "Sudan",
+    "countryCode": "SD",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 10
+  },
+  {
+    "destination": "Tanzania",
+    "countryCode": "TZ",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 4
+  },
+  {
+    "destination": "Togo",
+    "countryCode": "TG",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Uganda",
+    "countryCode": "UG",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 8
+  },
+  {
+    "destination": "Zambia",
+    "countryCode": "ZM",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Austria",
+    "countryCode": "AT",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 2
+  },
+  {
+    "destination": "Belgium",
+    "countryCode": "BE",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 7
+  },
+  {
+    "destination": "Denmark",
+    "countryCode": "DK",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 2
+  },
+  {
+    "destination": "Finland",
+    "countryCode": "FI",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "France",
+    "countryCode": "FR",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 3
+  },
+  {
+    "destination": "German",
+    "countryCode": "",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 6
+  },
+  {
+    "destination": "Hungary",
+    "countryCode": "HU",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Ireland",
+    "countryCode": "IE",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": "Transit"
+  },
+  {
+    "destination": "Italy",
+    "countryCode": "IT",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 2
+  },
+  {
+    "destination": "Malta",
+    "countryCode": "MT",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Norway",
+    "countryCode": "NO",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 2
+  },
+  {
+    "destination": "Poland",
+    "countryCode": "PL",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Portugal",
+    "countryCode": "PT",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Russia",
+    "countryCode": "",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Sweden",
+    "countryCode": "SE",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 2
+  },
+  {
+    "destination": "Switzerland",
+    "countryCode": "CH",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 4
+  },
+  {
+    "destination": "Turkey",
+    "countryCode": "TR",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 2
+  },
+  {
+    "destination": "UK",
+    "countryCode": "",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 5
+  },
+  {
+    "destination": "America",
+    "countryCode": "",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 11
+  },
+  {
+    "destination": "Brazil",
+    "countryCode": "BR",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Canada",
+    "countryCode": "CA",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 2
+  },
+  {
+    "destination": "Mexico",
+    "countryCode": "MX",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "China",
+    "countryCode": "CN",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 5
+  },
+  {
+    "destination": "India",
+    "countryCode": "IN",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 4
+  },
+  {
+    "destination": "Indonesia",
+    "countryCode": "ID",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": "Transit"
+  },
+  {
+    "destination": "Japan",
+    "countryCode": "JP",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 2
+  },
+  {
+    "destination": "South Korea",
+    "countryCode": "",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Israel",
+    "countryCode": "IL",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 2
+  },
+  {
+    "destination": "Jordan",
+    "countryCode": "JO",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Kuwait",
+    "countryCode": "KW",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 1
+  },
+  {
+    "destination": "Qatar",
+    "countryCode": "QA",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 2
+  },
+  {
+    "destination": "Saudi Arabia",
+    "countryCode": "SA",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 3
+  },
+  {
+    "destination": "UAE",
+    "countryCode": "",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 4
+  },
+  {
+    "destination": "Yemen",
+    "countryCode": "YE",
+    "traveler": "Father",
+    "type": "Business",
+    "visits": 2
+  }
+]
