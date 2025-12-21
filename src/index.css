@@ -24,11 +24,15 @@ a:hover {
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  overflow: hidden;
 }
+#root {
+  height: 100vh;
+  overflow: hidden;
+}
+
 
 h1 {
   font-size: 3.2em;
@@ -74,4 +78,19 @@ button:focus-visible {
   0% { transform: scale(1); opacity: 1; }
   50% { transform: scale(1.6); opacity: 0.6; }
   100% { transform: scale(1); opacity: 1; }
+}
+.app-shell {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.app-content {
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #f6f7fb;
 }

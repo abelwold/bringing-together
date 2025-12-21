@@ -33,7 +33,7 @@ export default function ResidenceHistory() {
   }, []);
 
   return (
-    <div>
+    <div className="page-body">
       <h6 className="mb-3">🏠 Residence History</h6>
 
       {residences.length === 0 ? (

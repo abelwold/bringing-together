@@ -180,6 +180,7 @@ const handleSubmit = async (e) => {
   }, []);
 
   return (
+    <div className="page-body">
     <div
       className="container py-4"
       style={{
@@ -352,6 +353,7 @@ const handleSubmit = async (e) => {
           </ul>
         )}
       </div>
+    </div>
     </div>
   );
 }

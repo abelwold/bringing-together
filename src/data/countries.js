@@ -1,15 +1,13 @@
-const countries = [
-    { name: "Ethiopia", code: "ET" },
-    { name: "Japan", code: "JP" },
-    { name: "Germany", code: "DE" },
-    { name: "France", code: "FR" },
-    { name: "Kenya", code: "KE" },
-    { name: "USA", code: "US" },
-    { name: "United Kingdom", code: "GB" },
-    { name: "Italy", code: "IT" },
-    { name: "China", code: "CN" },
-    { name: "South Africa", code: "ZA" },
-  ];
-  
-  export default countries;
-  
+import countries from "i18n-iso-countries";
+import en from "i18n-iso-countries/langs/en.json";
+
+countries.registerLocale(en);
+
+const countryList = Object.entries(
+  countries.getNames("en", { select: "official" })
+).map(([code, name]) => ({
+  code: code.toUpperCase(),
+  name
+}));
+
+export default countryList;

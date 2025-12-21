@@ -222,232 +222,246 @@ useEffect(() => {
 
   return (
     
-    
-    <div className="container-fluid p-4" style={{ maxWidth: '1400px' }}>
-      {/* Top Summary Cards */}
-      <h3>Dashboard</h3>
+
+  <div className="container-fluid py-4" style={{ maxWidth: "1400px" }}>
+    {/* Header */}
+    <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+      <div>
+        <h3 className="mb-1 fw-semibold">Dashboard</h3>
+        <div className="text-muted small">
+          Family overview and recent updates
+        </div>
+      </div>
+
+      <div className="d-flex flex-wrap align-items-center gap-2">
+        <div className="bg-white border rounded px-3 py-2 d-flex align-items-center gap-2 shadow-sm">
+          <div className="text-muted small">Person</div>
+          <select
+            className="form-select form-select-sm border-0 p-0"
+            style={{ width: 140 }}
+            value={selectedPerson}
+            onChange={(e) => setSelectedPerson(e.target.value)}
+          >
+            <option value="All">All</option>
+            <option>Father</option>
+            <option>Mother</option>
+            <option>Winta</option>
+            <option>Abel</option>
+            <option>Hiyab</option>
+          </select>
+        </div>
+
+        <div className="btn-group shadow-sm">
+          <button
+            className={`btn btn-sm ${chartType === "map" ? "btn-dark" : "btn-outline-dark"}`}
+            onClick={() => setChartType("map")}
+          >
+            Map
+          </button>
+          <button
+            className={`btn btn-sm ${chartType === "bar" ? "btn-dark" : "btn-outline-dark"}`}
+            onClick={() => setChartType("bar")}
+          >
+            Bar
+          </button>
+          <button
+            className={`btn btn-sm ${chartType === "pie" ? "btn-dark" : "btn-outline-dark"}`}
+            onClick={() => setChartType("pie")}
+          >
+            Pie
+          </button>
+        </div>
+      </div>
+    </div>
 
     <DashboardReminders />
 
-      <div className="row row-cols-1 row-cols-md-4 g-3 mb-3">
-        <div className="col">
-          <div className="card shadow-sm border bg-warning-subtle text-center h-100">
-            <div className="card-body">
-              <h6 className="mb-1">Travels</h6>
-              <p className="mb-1 fw-bold">Total {travelCount}</p>
-          <select
-  className="form-select form-select-sm mt-2"
-  value={selectedPerson}
-  onChange={(e) => setSelectedPerson(e.target.value)}
->
-  <option value="All">All</option>
-  <option>Father</option>
-  <option>Mother</option>
-  <option>Winta</option>
-  <option>Abel</option>
-  <option>Hiyab</option>
-</select>
-            </div>
-          </div>
-        </div>
-
-    <div className="col">
-  <div className="card shadow-sm border bg-success-subtle text-center h-100">
-    <div className="card-body">
-      <h6 className="mb-1">Pictures</h6>
-      <p className="fw-bold">{pictureCount}</p>
-      
-    </div>
-  </div>
-</div>
-
-
-        <div className="col">
-          <div className="card shadow-sm border bg-danger-subtle text-center h-100">
-            <div className="card-body">
-              <h6 className="mb-1">Videos</h6>
-              <p className="fw-bold">Coming Soon...</p>
-             
-            </div>
-          </div>
-        </div>
-
-      <div className="col">
-  <div className="card shadow-sm border bg-primary-subtle text-center h-100">
-    <div className="card-body">
-      <h6 className="mb-2">Upcoming Travel</h6>
-      {upcomingTravel ? (
-        <>
-          <p className="fw-bold mb-1">{upcomingTravel.destination}</p>
-          <small className="text-muted d-block mb-2">
-            by {upcomingTravel.traveler} on{" "}
-            {new Date(upcomingTravel.date).toLocaleDateString()}
-          </small>
-
-          {/* Countdown Bar */}
-          <div className="text-start small text-muted mb-1">
-            {getDaysLeft(upcomingTravel.date)} day(s) left
-          </div>
-          <div className="progress mb-1" style={{ height: '8px' }}>
-            <div
-              className="progress-bar bg-info"
-              role="progressbar"
-              style={{
-                width: `${
-                  Math.max(
-                    0,
-                    100 -
-                      (getDaysLeft(upcomingTravel.date) /
-                        30) *
-                        100
-                  )
-                }%`
-              }}
-              aria-valuenow={getDaysLeft(upcomingTravel.date)}
-              aria-valuemin="0"
-              aria-valuemax="30"
-            />
-          </div>
-          <small className="text-muted">
-            Countdown to {upcomingTravel.destination}
-          </small>
-        </>
-      ) : (
-        <p className="text-muted mb-0">No upcoming travel</p>
-      )}
-    </div>
-  </div>
-</div>
-
-
-      </div>
-
-      {/* Second Row */}
-      <div className="row row-cols-1 row-cols-md-4 g-3 mb-3">
-    <div className="col">
-  <div className="card shadow-sm border bg-info-subtle text-center h-100">
-    <div className="card-body">
-      <h6 className="mb-2">Recently Uploaded Picture</h6>
-      {recentPicture ? (
-  <>
-    <img
-      src={recentPicture.url}
-      className="img-fluid rounded"
-      alt={recentPicture.title || "Recent Upload"}
-      style={{ maxHeight: "140px", objectFit: "cover" }}
-    />
-    <small className="text-muted d-block mt-2">
-      Uploaded by: {recentPicture.takenBy || "Unknown"}
-    </small>
-  </>
-) : (
-  <p className="text-muted">No picture found</p>
-)}
-
-    </div>
-  </div>
-</div>
-
-
-
-        <div className="col">
-          <div className="card shadow-sm border bg-secondary-subtle h-100">
-            <div className="card-body">
-              <h6 className="mb-2">Recent Activity</h6>
-            <ul className="list-unstyled small">
-  {recentActivity.map((activity, index) => (
-    <li key={index}>
-      <strong>{activity.text}</strong>
-      <br />
-      <small className="text-muted">{activity.time.toLocaleString()}</small>
-    </li>
-  ))}
-</ul>
-
-
-            </div>
-          </div>
-        </div>
-
-     <div className="col">
-  <div className="card shadow-sm border bg-light text-center h-100">
-    <div className="card-body">
-      <h6 className="mb-2">Travel Types</h6>
-
-     {chartType === 'pie' && (
-  <img
-    src={`https://quickchart.io/chart?c=${encodeURIComponent(JSON.stringify({
-      type: 'pie',
-      data: {
-        labels: mapChartData.map(item => item.country),
-        datasets: [{ data: mapChartData.map(item => item.value) }]
-      }
-    }))}`}
-    alt="Pie Chart"
-    className="img-fluid"
-  />
-)}
-
-      {/* Legend */}
-      <ul className="list-unstyled small text-start mx-auto" style={{ maxWidth: '100px' }}>
-        {Object.entries(travelTypeStats).map(([type, count]) => {
-          const total = Object.values(travelTypeStats).reduce((a, b) => a + b, 0);
-          const percent = ((count / total) * 100).toFixed(1);
-          return (
-            <li key={type}>
-              <span className="badge bg-secondary me-1">&nbsp;</span>
-              {type} {percent}%
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  </div>
-</div>
-
-
-        <div className="col">
-          <div className="card shadow-sm border bg-light text-center h-100">
-            <div className="card-body">
-              <h6 className="mb-2">Storage Usage</h6>
-              <div className="progress mb-1">
-                <div className="progress-bar" role="progressbar" style={{ width: '75%' }} aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+    {/* Stats row */}
+    <div className="row g-3 mb-3">
+      <div className="col-12 col-md-6 col-lg-3">
+        <div className="card border-0 shadow-sm h-100">
+          <div className="card-body">
+            <div className="d-flex align-items-start justify-content-between">
+              <div>
+                <div className="text-muted small">Travels</div>
+                <div className="fs-4 fw-semibold">{travelCount}</div>
+                <div className="text-muted small">Total records</div>
               </div>
-              <small className="text-muted">75% of 200 GB used</small>
+              <div className="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center"
+                   style={{ width: 40, height: 40 }}>
+                ✈️
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Map Section */}
-      <div className="row g-3 mb-3">
-        <div className="col">
-          <div className="card shadow-sm border bg-light">
-            <div className="card-body">
-              <div className="d-flex justify-content-between align-items-center mb-2">
-                <h6 className="mb-0">World Map</h6>
-                <div>
-                  <button className="btn btn-outline-secondary btn-sm me-2" onClick={() => setChartType('map')}>🌍 Map</button>
-                  <button className="btn btn-outline-secondary btn-sm me-2" onClick={() => setChartType('bar')}>📊 Bar</button>
-                  <button className="btn btn-outline-secondary btn-sm" onClick={() => setChartType('pie')}>🥧 Pie</button>
+      <div className="col-12 col-md-6 col-lg-3">
+        <div className="card border-0 shadow-sm h-100">
+          <div className="card-body">
+            <div className="d-flex align-items-start justify-content-between">
+              <div>
+                <div className="text-muted small">Pictures</div>
+                <div className="fs-4 fw-semibold">{pictureCount}</div>
+                <div className="text-muted small">Uploaded</div>
+              </div>
+              <div className="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center"
+                   style={{ width: 40, height: 40 }}>
+                📸
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="col-12 col-md-6 col-lg-3">
+        <div className="card border-0 shadow-sm h-100">
+          <div className="card-body">
+            <div className="d-flex align-items-start justify-content-between">
+              <div>
+                <div className="text-muted small">Videos</div>
+                <div className="fs-6 fw-semibold">Coming soon</div>
+                <div className="text-muted small">Module planned</div>
+              </div>
+              <div className="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center"
+                   style={{ width: 40, height: 40 }}>
+                🎬
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="col-12 col-md-6 col-lg-3">
+        <div className="card border-0 shadow-sm h-100">
+          <div className="card-body">
+            <div className="d-flex align-items-start justify-content-between">
+              <div className="w-100">
+                <div className="text-muted small mb-1">Upcoming travel</div>
+
+                {upcomingTravel ? (
+                  <>
+                    <div className="fw-semibold">{upcomingTravel.destination}</div>
+                    <div className="text-muted small mb-2">
+                      {upcomingTravel.traveler} on {new Date(upcomingTravel.date).toLocaleDateString()}
+                    </div>
+
+                    <div className="d-flex align-items-center justify-content-between small text-muted mb-1">
+                      <span>{getDaysLeft(upcomingTravel.date)} day(s) left</span>
+                      <span>Next</span>
+                    </div>
+
+                    <div className="progress" style={{ height: 8 }}>
+                      <div
+                        className="progress-bar"
+                        role="progressbar"
+                        style={{
+                          width: `${Math.max(0, 100 - (getDaysLeft(upcomingTravel.date) / 30) * 100)}%`,
+                        }}
+                      />
+                    </div>
+                  </>
+                ) : (
+                  <div className="text-muted small">No upcoming travel</div>
+                )}
+              </div>
+
+              <div className="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center ms-2"
+                   style={{ width: 40, height: 40 }}>
+                ⏳
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* Content grid */}
+    <div className="row g-3 mb-3">
+      <div className="col-12 col-lg-8">
+        <div className="card border-0 shadow-sm h-100">
+          <div className="card-body">
+            <div className="d-flex align-items-center justify-content-between mb-3">
+              <div>
+                <div className="fw-semibold">World map</div>
+                <div className="text-muted small">Visits by country</div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded border p-2">
+              <WorldMapChart selectedPerson={selectedPerson} chartType={chartType} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="col-12 col-lg-4">
+        <div className="card border-0 shadow-sm h-100">
+          <div className="card-body">
+            <div className="fw-semibold mb-1">Recent activity</div>
+            <div className="text-muted small mb-3">Latest actions across modules</div>
+
+            {recentActivity.length ? (
+              <div className="list-group list-group-flush">
+                {recentActivity.map((activity, index) => (
+                  <div key={index} className="list-group-item px-0">
+                    <div className="small fw-semibold">{activity.text}</div>
+                    <div className="text-muted small">{activity.time.toLocaleString()}</div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-muted small">No recent activity yet</div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* Second content row */}
+    <div className="row g-3">
+      <div className="col-12 col-lg-4">
+        <div className="card border-0 shadow-sm h-100">
+          <div className="card-body">
+            <div className="fw-semibold mb-1">Latest picture</div>
+            <div className="text-muted small mb-3">Most recently uploaded</div>
+
+            {recentPicture ? (
+              <>
+                <img
+                  src={recentPicture.url}
+                  className="img-fluid rounded border"
+                  alt={recentPicture.title || "Recent upload"}
+                  style={{ height: 180, width: "100%", objectFit: "cover" }}
+                />
+                <div className="text-muted small mt-2">
+                  Uploaded by {recentPicture.takenBy || "Unknown"}
                 </div>
-              </div>
-             <WorldMapChart
-  selectedPerson={selectedPerson}
-  chartType={chartType}
-/>
-<div className="bg-white shadow-md rounded p-4">
-          <ResidenceHistory />
-        </div>
-            </div>
+              </>
+            ) : (
+              <div className="text-muted small">No picture found</div>
+            )}
           </div>
         </div>
       </div>
 
-      {/* Footer Summary */}
-   
+      <div className="col-12 col-lg-8">
+        <div className="card border-0 shadow-sm h-100">
+          <div className="card-body">
+            <div className="fw-semibold mb-1">Residence history</div>
+            <div className="text-muted small mb-3">Timeline and movement story</div>
+
+            <div className="bg-white rounded border p-3">
+              <ResidenceHistory />
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  );
+  </div>
+);
+
+  
 }
 
 export default Dashboard;

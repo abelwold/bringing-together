@@ -1,126 +1,60 @@
+html,
 body {
   margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-.nav-link:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-html, body, #root {
-  height: 100%;
-  width: 100%;
-  margin: 0;
   padding: 0;
+  width: 100%;
+}
+
+body {
+  min-height: 100vh;
   overflow-x: hidden;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
-.timeline-track {
-  position: relative;
+
+#root {
+  min-height: 100vh;
+}
+
+/* App shell */
+.app-shell {
+  display: flex;
   width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-  height: 150px;
-  overflow-x: auto;
-  border-bottom: 2px solid #ffffff33;
+  min-height: 100vh;
 }
 
-.timeline-markers {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  padding: 20px 40px;
-  gap: 80px;
-  width: max-content;
+@supports (height: 100dvh) {
+  .app-shell {
+    min-height: 100dvh;
+  }
 }
 
-.marker {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 100px;
+/* Only content scrolls */
+.app-content {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
-.marker-icon {
-  font-size: 24px;
-  background-color: white;
-  color: black;
-  border: 2px solid white;
-  border-radius: 50%;
-  padding: 8px;
-  transition: transform 0.3s;
+/* Page spacing */
+.page-wrap {
+  min-height: 100%;
 }
 
-.marker-icon.active {
-  background-color: #facc15; /* yellow */
-  transform: scale(1.2);
+.page-body {
+  padding: 16px;
 }
-.timeline-track {
-  position: relative;
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-  height: 180px;
-  overflow-x: auto;
-  border-bottom: 2px solid #ffffff33;
+.app-content {
+  height: 100vh;
 }
 
-.timeline-markers {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  padding: 20px 40px;
-  gap: 80px;
-  width: max-content;
+@supports (height: 100dvh) {
+  .app-content {
+    height: 100dvh;
+  }
 }
-
-.marker {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 100px;
+.page-body {
+  padding: 16px;
+  padding-bottom: 96px;
 }
-
-.marker-icon {
-  font-size: 24px;
-  background-color: white;
-  color: black;
-  border: 2px solid white;
-  border-radius: 50%;
-  padding: 8px;
-  transition: transform 0.3s;
-}
-
-.marker-icon.active {
-  background-color: #facc15;
-  transform: scale(1.2);
-}
-
-.marker-label {
-  font-size: 12px;
-  margin-top: 4px;
-  color: white;
-}
-
-.truck {
-  position: absolute;
-  bottom: -30px; /* give more space */
-  transform: translateX(-50%);
-  width: 60px;
-  height: 60px;
-  z-index: 20;
-}
-
-
-.info-card {
-  background-color: rgba(255, 255, 255, 0.9);
-  color: #111;
-  padding: 1rem 1.5rem;
-  border-radius: 8px;
-  max-width: 500px;
-  width: 100%;
-  text-align: center;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-  margin: 40px auto 0;
-}
-.truck .lottie {
-  transform: scaleX(1); /* default if needed */
-}
-

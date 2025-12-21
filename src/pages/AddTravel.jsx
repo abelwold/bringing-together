@@ -63,20 +63,25 @@ const handleSubmit = async (e) => {
     });
   } catch (error) {
     console.error('Error adding travel:', error);
+    console.log("countries count", countries.length);
+
     alert('Failed to save travel entry.');
   }
 };
+console.log("countries length:", countries.length);
 
   return (
-    <div className="row">
-  <div className="col-md-12 col-lg-12 mx-auto">
+    <div className="page-body">
+
+  <div className="col-12 col-md-8 col-lg-6 mx-auto">
+
       <h5 className="mb-4">Add Travel</h5>
       <form onSubmit={handleSubmit}>
         <div className="mb-3">
           <label className="form-label">Destination</label>
           <select
             name="destination"
-            className="form-select"
+            className="form-select w-100"
             value={formData.destination}
             onChange={handleChange}
             required

@@ -73,7 +73,7 @@ const AddWealthItem = () => {
   };
 
   return (
-    <div className="container mt-5" style={{ maxWidth: '700px' }}>
+   <div className="page-body">
       <h3 className="mb-4 text-center">Register New Family Asset</h3>
       <form onSubmit={handleSubmit} className="bg-white p-4 shadow rounded">
         <div className="row">

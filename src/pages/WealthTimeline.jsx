@@ -131,7 +131,7 @@ const WealthTimeline = () => {
   };
 
   return (
-    <div className="container py-5">
+    <div className="page-body">
       <h3 className="mb-4 text-center">Family Wealth Timeline</h3>
 
       <div className="row mb-4">

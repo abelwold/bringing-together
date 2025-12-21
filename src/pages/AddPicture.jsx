@@ -68,7 +68,7 @@ const user = auth.currentUser;
 
 
   return (
-    <div className="card p-4 w-100">
+    <div className="page-body">
       <h5 className="mb-4">Add Picture</h5>
       <form onSubmit={handleSubmit}>
         <div className="mb-3">

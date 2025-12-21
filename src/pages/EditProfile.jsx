@@ -89,7 +89,7 @@ const handleSave = async (e) => {
   if (loading) return <div className="text-center mt-5">Loading profile...</div>;
 
   return (
-    <div className="container mt-5" style={{ maxWidth: '500px' }}>
+   <div className="page-body">
       <h3 className="mb-4">Edit Profile</h3>
       <form onSubmit={handleSave}>
         <div className="mb-3 text-center">

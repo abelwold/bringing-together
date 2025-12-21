@@ -47,6 +47,8 @@ const [editingResidence, setEditingResidence] = useState(null);
   const uniqueMembers = Array.from(new Set(residences.flatMap(r => r.members)));
 
   return (
+    
+  <div className="page-body">
     <div style={{ padding: "2rem", backgroundColor: "#111", color: "#fff", minHeight: "100vh" }}>
       <h2 style={{ color: "#facc15", marginBottom: "1rem" }}>🚚 The Road We Took</h2>
 
@@ -191,5 +193,6 @@ const [editingResidence, setEditingResidence] = useState(null);
         </button>
       </div>
     </div>
+  </div>
   );
 }

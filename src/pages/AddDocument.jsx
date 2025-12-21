@@ -80,7 +80,8 @@ const auth = getAuth(app);
 };
 
   return (
-<div className="card p-4 w-100">
+ <div className="page-body">
+
       <h5 className="mb-4">Add Document</h5>
       <form onSubmit={handleSubmit}>
         <div className="mb-3">

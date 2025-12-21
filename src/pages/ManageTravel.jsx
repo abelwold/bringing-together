@@ -17,6 +17,26 @@ function ManageTravel() {
   const itemsPerPage = 6;
   const [sortOrder, setSortOrder] = useState('asc');
 
+const getVisiblePages = () => {
+  const pages = []
+
+  if (totalPages <= 3) {
+    for (let i = 1; i <= totalPages; i++) {
+      pages.push(i)
+    }
+    return pages
+  }
+
+  if (currentPage === 1) {
+    return [1, 2, 3]
+  }
+
+  if (currentPage === totalPages) {
+    return [totalPages - 2, totalPages - 1, totalPages]
+  }
+
+  return [currentPage - 1, currentPage, currentPage + 1]
+}
 
 
   const db = getFirestore();
@@ -78,7 +98,7 @@ const sorted = filtered.sort((a, b) => {
   };
 
   return (
-    <div className="container py-4">
+   <div className="page-body">
       <div className="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-4">
         <h5 className="mb-0">Manage Travel</h5>
         <Form.Select value={sortOrder} onChange={(e) => setSortOrder(e.target.value)}>
@@ -148,15 +168,32 @@ const sorted = filtered.sort((a, b) => {
         )}
       </Row>
 
-      {totalPages > 1 && (
-        <Pagination className="mt-4 justify-content-center">
-          {[...Array(totalPages)].map((_, i) => (
-            <Pagination.Item key={i + 1} active={i + 1 === currentPage} onClick={() => setCurrentPage(i + 1)}>
-              {i + 1}
-            </Pagination.Item>
-          ))}
-        </Pagination>
-      )}
+     {totalPages > 1 && (
+  <Pagination className="mt-4 justify-content-center flex-wrap">
+
+    <Pagination.Prev
+      disabled={currentPage === 1}
+      onClick={() => setCurrentPage(prev => prev - 1)}
+    />
+
+    {getVisiblePages().map(page => (
+      <Pagination.Item
+        key={page}
+        active={page === currentPage}
+        onClick={() => setCurrentPage(page)}
+      >
+        {page}
+      </Pagination.Item>
+    ))}
+
+    <Pagination.Next
+      disabled={currentPage === totalPages}
+      onClick={() => setCurrentPage(prev => prev + 1)}
+    />
+
+  </Pagination>
+)}
+
 
       {editingTravel && (
         <Modal show={true} onHide={() => setEditingTravel(null)} centered size="lg">

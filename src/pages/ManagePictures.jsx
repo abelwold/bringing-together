@@ -78,7 +78,7 @@ useEffect(() => {
 }, []);
 
   return (
-    <div className="w-100">
+    <div className="page-body">
       <div className="d-flex justify-content-between align-items-center mb-3">
         <h5 className="mb-0">Manage Pictures</h5>
         <select

@@ -90,7 +90,8 @@ const removeActivity = (index) => {
   };
 
   return (
-    <div className="card p-4 mb-5">
+    <div className="page-body">
+
       <h5>Add Residence Record</h5>
       <form onSubmit={handleSubmit} className="mt-3">
         <div className="mb-3">

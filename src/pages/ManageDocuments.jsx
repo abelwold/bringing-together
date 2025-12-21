@@ -87,7 +87,7 @@ function ManageDocuments() {
   };
 
   return (
-    <div className="container">
+    <div className="page-body">
       <h3 className="mb-4">Manage Documents</h3>
 
       <Row className="mb-3">
