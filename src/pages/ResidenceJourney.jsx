@@ -1,10 +1,9 @@
+import {releaseFile} from "../privateFiles";
 import { records } from "../private";
 
 import React, { useEffect, useState } from "react";
 import { onSnapshot, query, deleteDoc, doc } from "firebase/firestore";
 import { db } from "../firebase";
-import Lottie from "lottie-react";
-import truckAnim from "../assets/truck.json";
 import { motion, AnimatePresence } from "framer-motion";
 import EditResidenceModal from "../components/EditResidenceModal";
 
@@ -14,7 +13,6 @@ export default function ResidenceJourneyStepper() {
   const [filteredResidences, setFilteredResidences] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedMember, setSelectedMember] = useState("All");
-  const [direction, setDirection] = useState(0); // 1 for next, -1 for back
   const [isEditing, setIsEditing] = useState(false);
 const [editingResidence, setEditingResidence] = useState(null);
 
@@ -47,6 +45,7 @@ const [editingResidence, setEditingResidence] = useState(null);
 
   const uniqueMembers = Array.from(new Set(residences.flatMap(r => r.members)));
 
+  const Slide=motion.div;
   return (
 
   <div className="page-body">
@@ -70,7 +69,7 @@ const [editingResidence, setEditingResidence] = useState(null);
       </div>
 <AnimatePresence mode="wait">
   {current && (
-    <motion.div
+    <Slide
      key={currentIndex}
   initial={{ opacity: 0, x: 100 }}
   animate={{ opacity: 1, x: 0 }}
@@ -132,7 +131,7 @@ const [editingResidence, setEditingResidence] = useState(null);
 <button
   onClick={() => {
     if (confirm("Delete this residence?")) {
-      deleteDoc(doc(db, "residences", current.id));
+      deleteDoc(doc(db, "residences", current.id)).then(()=>releaseFile('residences','photoUrl','residence_photos',current.photoUrl)).catch(()=>alert("Could not delete the residence."));
     }
   }}
   style={{
@@ -148,7 +147,7 @@ const [editingResidence, setEditingResidence] = useState(null);
 </button>
 
 
-   </motion.div>
+   </Slide>
   )}
 </AnimatePresence>
 
@@ -162,7 +161,6 @@ const [editingResidence, setEditingResidence] = useState(null);
       {/* Controls */}
       <div style={{ marginTop: "2rem", display: "flex", justifyContent: "center", gap: "1rem" }}>
        <button onClick={() => {
-  setDirection(-1);
   setCurrentIndex(i => Math.max(0, i - 1));
 }}
           disabled={currentIndex === 0}
@@ -178,7 +176,6 @@ const [editingResidence, setEditingResidence] = useState(null);
           ⬅ Back
         </button>
        <button onClick={() => {
-  setDirection(1);
   setCurrentIndex(i => Math.min(filteredResidences.length - 1, i + 1));
 }}
           disabled={!current || currentIndex === filteredResidences.length - 1}

@@ -1,7 +1,8 @@
+import {saveProfile} from "../profile";
 import {uploadsEnabled} from "../uploads";
 import { memberId } from "../private";
 import React, { useState, useEffect, useContext } from 'react';
-import { getFirestore, doc, getDoc, updateDoc } from 'firebase/firestore';
+import { getFirestore, doc, getDoc } from 'firebase/firestore';
 import { updateProfile } from 'firebase/auth';
 import { AuthContext } from '../context/AuthContext';
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
@@ -37,7 +38,7 @@ function EditProfile() {
       setLoading(false);
     };
 
-    fetchData();
+    fetchData().catch(()=>{setLoading(false);alert("Profile could not be loaded.");});
   }, [user]);
 
   const handleImageChange = (e) => {
@@ -50,13 +51,11 @@ function EditProfile() {
 
 const handleSave = async (e) => {
   e.preventDefault();
-  if (!user) return;
+  if (!user || !name.trim()) return;
   setSaving(true);
 
   try {
-    const db = getFirestore();
-    const userRef = doc(db, 'users', user.uid);
-    const updates = { name, bio };
+    const updates = { name:name.trim(), bio };
 
     // Upload photo if selected
     if (photo) {
@@ -77,7 +76,7 @@ const handleSave = async (e) => {
     }
 
     // Save to Firestore
-    await updateDoc(userRef, updates);
+    await saveProfile(user,updates);
 
     alert('Profile updated!');
   } catch (err) {
@@ -96,7 +95,7 @@ const handleSave = async (e) => {
       <form onSubmit={handleSave}>
         <div className="mb-3 text-center">
           <img
-            src={previewUrl || 'https://ui-avatars.com/api/?name=User&background=random'}
+            src={previewUrl || '/images/bringing_together_logo_transparent.png'}
             alt="Profile"
             className="rounded-circle mb-2"
             style={{ width: '100px', height: '100px', objectFit: 'cover' }}
@@ -108,7 +107,7 @@ const handleSave = async (e) => {
           <label>Full Name</label>
           <input
             className="form-control"
-            value={name}
+            maxLength={150} value={name}
             onChange={(e) => setName(e.target.value)}
             required
           />

@@ -71,6 +71,7 @@ const removeActivity = (index) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if(!form.location.trim() || (form.to && form.from>form.to))return alert("Check the location and date range.");
     try {
       await addDoc(collection(db, "residences"), {
         ownerId: memberId(),

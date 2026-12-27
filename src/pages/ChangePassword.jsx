@@ -55,9 +55,9 @@ function ChangePassword() {
       setTimeout(() => navigate('/'), 2000);
     } catch (error) {
       console.error(error);
-      let friendlyMessage = error.message;
+      let friendlyMessage = 'Could not change your password. Sign in again and retry.';
 
-      if (error.code === 'auth/wrong-password') {
+      if (['auth/wrong-password','auth/invalid-credential'].includes(error.code)) {
         friendlyMessage = 'The current password is incorrect.';
       } else if (error.code === 'auth/too-many-requests') {
         friendlyMessage = 'Too many attempts. Please try again later.';

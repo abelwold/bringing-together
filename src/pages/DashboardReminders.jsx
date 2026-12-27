@@ -1,10 +1,11 @@
+import {nextOccurrence} from "../recurrence.js";
 import { records } from "../private";
 import React, { useEffect, useState } from 'react';
-import { getFirestore, getDocs } from 'firebase/firestore';
+import { getDocs } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import { app } from '../firebase';
 
-const db = getFirestore(app);
+
 const auth = getAuth(app);
 
 const DashboardReminders = () => {
@@ -17,7 +18,6 @@ const DashboardReminders = () => {
       const upcoming = [];
 
       const now = new Date();
-      const today = now.toISOString().split('T')[0];
       const in30Days = new Date(now);
       in30Days.setDate(now.getDate() + 30);
 
@@ -25,16 +25,8 @@ const DashboardReminders = () => {
         if (!entry.recurring || entry.recurring.type === 'none') return;
         if (entry.userId !== auth.currentUser.uid) return;
 
-        const base = new Date(entry.date);
-        let next = new Date(base);
-        const interval = parseInt(entry.recurring.every || 1);
-        const unit = entry.recurring.unit || entry.recurring.type;
-
-        if (unit === 'days') next.setDate(base.getDate() + interval);
-        if (unit === 'weeks') next.setDate(base.getDate() + interval * 7);
-        if (unit === 'months') next.setMonth(base.getMonth() + interval);
-        if (unit === 'years') next.setFullYear(base.getFullYear() + interval);
-
+        const next=nextOccurrence(entry,now);
+        if(!next)return;
         const endDate = entry.recurringEndDate ? new Date(entry.recurringEndDate) : null;
 
         if (next >= now && next <= in30Days && (!endDate || next <= endDate)) {

@@ -1,9 +1,10 @@
+import {isoToContinent} from "../data/continents";
+import countries from "../data/countries";
 import { records } from "../private";
 // Converted ManageTravel.jsx to Card-Based Layout with Pagination and Filters
 import React, { useState, useEffect, useContext } from 'react';
 import { Card, Row, Col, Button, Modal, Form, Pagination } from 'react-bootstrap';
-import { getFirestore, query, where, getDocs, deleteDoc, doc, updateDoc } from 'firebase/firestore';
-import { getAuth } from 'firebase/auth';
+import { getFirestore, getDocs, deleteDoc, doc, updateDoc } from 'firebase/firestore';
 import { AuthContext } from '../context/AuthContext';
 
 function ManageTravel() {
@@ -59,7 +60,7 @@ const getVisiblePages = () => {
 
   const applyFilters = (list) => {
     return list.filter(t =>
-      (continentFilter === 'All' || t.continent === continentFilter) &&
+      (continentFilter === 'All' || (isoToContinent[t.countryCode]||t.continent) === continentFilter) &&
       (personFilter === 'All' || t.traveler === personFilter) &&
       (typeFilter === 'All' || t.type === typeFilter)
     );
@@ -73,16 +74,18 @@ const sorted = filtered.sort((a, b) => {
 });
   const indexOfLast = currentPage * itemsPerPage;
   const indexOfFirst = indexOfLast - itemsPerPage;
-  const currentItems = filtered.slice(indexOfFirst, indexOfLast);
+  const currentItems = sorted.slice(indexOfFirst, indexOfLast);
   const totalPages = Math.ceil(filtered.length / itemsPerPage);
 
+  useEffect(()=>setCurrentPage(1),[continentFilter,personFilter,typeFilter]);
+  useEffect(()=>setCurrentPage(page=>Math.min(page,totalPages||1)),[totalPages]);
   const handleDelete = async (id) => {
     if (window.confirm('Delete this travel record?')) {
       try {
         await deleteDoc(doc(db, 'travels', id));
         setTravels(prev => prev.filter(t => t.id !== id));
-      } catch (err) {
-        console.error('Delete failed:', err);
+      } catch {
+        alert('Could not delete the trip.');
       }
     }
   };
@@ -90,11 +93,12 @@ const sorted = filtered.sort((a, b) => {
   const handleEditSubmit = async (e) => {
     e.preventDefault();
     try {
-      await updateDoc(doc(db, 'travels', editForm.id), { ...editForm });
+      const {id,...changes}=editForm;
+      await updateDoc(doc(db,'travels',id),changes);
       setTravels(prev => prev.map(t => (t.id === editForm.id ? editForm : t)));
       setEditingTravel(null);
-    } catch (err) {
-      console.error('Edit failed:', err);
+    } catch {
+      alert('Could not save your changes.');
     }
   };
 
@@ -147,7 +151,7 @@ const sorted = filtered.sort((a, b) => {
                     <strong>Traveler:</strong> {t.traveler}<br />
                     <strong>Type:</strong> {t.type}<br />
                     <strong>Date:</strong> {t.date}<br />
-                    <strong>Visits:</strong> {t.visits}<br />
+                    <strong>Visits:</strong> {t.visits ?? 1}<br />
                   </Card.Text>
                   <div className="text-truncate small mb-2" title={t.description}>{t.description}</div>
                   <div className="d-flex justify-content-end">
@@ -203,7 +207,12 @@ const sorted = filtered.sort((a, b) => {
                 <Col md={6}>
                   <Form.Group>
                     <Form.Label>Destination</Form.Label>
-                    <Form.Control value={editForm.destination} onChange={(e) => setEditForm({ ...editForm, destination: e.target.value })} />
+                    <Form.Select required value={editForm.destination} onChange={e=>{
+                      const country=countries.find(c=>c.name===e.target.value);
+                      if(country)setEditForm({...editForm,destination:country.name,countryCode:country.code,continent:isoToContinent[country.code]||""});
+                    }}>
+                      {countries.map(c=><option key={c.code}>{c.name}</option>)}
+                    </Form.Select>
                   </Form.Group>
                 </Col>
                 <Col md={6}>
@@ -226,13 +235,13 @@ const sorted = filtered.sort((a, b) => {
                 <Col md={6}>
                   <Form.Group>
                     <Form.Label>Date</Form.Label>
-                    <Form.Control type="date" value={editForm.date} onChange={(e) => setEditForm({ ...editForm, date: e.target.value })} />
+                    <Form.Control type="date" required value={editForm.date} onChange={(e) => setEditForm({ ...editForm, date: e.target.value })} />
                   </Form.Group>
                 </Col>
                 <Col md={6}>
                   <Form.Group>
                     <Form.Label>Visits</Form.Label>
-                    <Form.Control type="number" value={editForm.visits} onChange={(e) => setEditForm({ ...editForm, visits: parseInt(e.target.value) })} />
+                    <Form.Control type="number" min="1" required value={editForm.visits ?? 1} onChange={(e) => setEditForm({ ...editForm, visits: e.target.value?Number(e.target.value):"" })} />
                   </Form.Group>
                 </Col>
                 <Col md={12}>

@@ -1,3 +1,4 @@
+import {releaseFile} from "../privateFiles";
 import {uploadsEnabled} from "../uploads";
 import { records, memberId } from "../private";
 import React, { useEffect, useMemo, useState } from "react";
@@ -7,7 +8,7 @@ import { BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, Tooltip, Legend, Resp
 import { Link } from "react-router-dom";
 import Modal from "react-bootstrap/Modal";
 import Button from "react-bootstrap/Button";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "firebase/storage";
 
@@ -163,7 +164,7 @@ const ViewFinance = () => {
     setSortDir((prev) => (prev === "asc" ? "desc" : "asc"));
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = (id,attachment) => {
     const ConfirmToast = () => (
       <div>
         <div className="mb-2">Are you sure you want to delete this entry?</div>
@@ -171,7 +172,8 @@ const ViewFinance = () => {
           <button
             className="btn btn-sm btn-danger me-2"
             onClick={async () => {
-              await deleteDoc(doc(db, "incomeExpenses", id));
+              try{await deleteDoc(doc(db, "incomeExpenses", id));}catch{toast.error("Could not delete the record.");return;}
+            await releaseFile('incomeExpenses','attachmentUrl','financeReceipts',attachment);
               setEntries((prev) => prev.filter((e) => e.id !== id));
               toast.dismiss();
               toast.success("Entry deleted successfully!");
@@ -203,7 +205,9 @@ const ViewFinance = () => {
   const handleEditSave = async () => {
     try {
       const refDoc = doc(db, "incomeExpenses", editEntry.id);
-      const { id, ...updateData } = editEntry;
+      const updateData = {...editEntry};
+      delete updateData.id;
+      if(!updateData.date||!Number.isFinite(updateData.amount)||updateData.amount<=0)return toast.error("Enter a date and a positive amount.");
 
       if (fileInput) {
         const sRef = storageRef(storage, `private/${memberId()}/financeReceipts/${Date.now()}-${fileInput.name}`);
@@ -213,6 +217,7 @@ const ViewFinance = () => {
       }
 
       await updateDoc(refDoc, updateData);
+      if(fileInput)await releaseFile('incomeExpenses','attachmentUrl','financeReceipts',editEntry.attachmentUrl);
 
       setEntries((prev) => prev.map((e) => (e.id === editEntry.id ? { ...e, ...updateData } : e)));
       setShowModal(false);
@@ -391,7 +396,7 @@ const ViewFinance = () => {
                     <button className="btn btn-sm btn-outline-primary me-2" onClick={() => handleEditClick(entry)}>
                       Edit
                     </button>
-                    <button className="btn btn-sm btn-outline-danger" onClick={() => handleDelete(entry.id)}>
+                    <button className="btn btn-sm btn-outline-danger" onClick={() => handleDelete(entry.id,entry.attachmentUrl)}>
                       Delete
                     </button>
                   </td>
@@ -579,7 +584,7 @@ const ViewFinance = () => {
         </Modal.Footer>
       </Modal>
 
-      <ToastContainer position="top-right" autoClose={3000} />
+
     </div>
   );
 };

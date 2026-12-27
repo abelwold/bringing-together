@@ -6,11 +6,9 @@ import { useEffect } from 'react';
 import { getFirestore, getDocs } from 'firebase/firestore';
 import { app } from '../firebase'; 
 import { doc, updateDoc } from 'firebase/firestore';
-import { getAuth } from 'firebase/auth';
 import { Timestamp } from 'firebase/firestore';
 import { deleteDoc } from 'firebase/firestore';
 import { getStorage, ref, deleteObject } from 'firebase/storage';
-import { toast } from 'react-toastify';
 
 
 
@@ -19,13 +17,11 @@ function ManagePictures() {
   const people=useMemberNames();
   const [pictures, setPictures] = useState([]);
 
-const user = getAuth().currentUser;
   const [filter, setFilter] = useState('All');
   const [selectedPicture, setSelectedPicture] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [editData, setEditData] = useState(null);
-  const db = getFirestore(app);
 
 
 
@@ -46,7 +42,7 @@ const user = getAuth().currentUser;
 
     // Delete from Firebase Storage
     const fileRef = ref(storage, decodeURIComponent(new URL(selectedPicture.url).pathname.replace(/^\/v0\/b\/[^/]+\/o\//, '')));
-    await deleteObject(fileRef);
+    await deleteObject(fileRef).catch(err=>{if(err.code!=="storage/object-not-found")throw err;});
 
     // Delete from Firestore
     await deleteDoc(doc(db, 'pictures', selectedPicture.id));
@@ -65,7 +61,6 @@ const user = getAuth().currentUser;
 useEffect(() => {
   const fetchPictures = async () => {
     try {
-      const db = getFirestore(app);
       const snapshot = await getDocs(records("pictures"));
       const pictureList = snapshot.docs.map(doc => ({
         id: doc.id,
@@ -161,7 +156,6 @@ useEffect(() => {
     }
 
     try {
-      const db = getFirestore(app);
       // Update the document in Firestore using editData values
      if (!editData || !editData.id) {
   alert("Missing picture ID.");
@@ -176,9 +170,9 @@ const updatePayload = {
   updatedAt: Timestamp.now(), // optional but useful
 };
 
-console.log('Updating document:', editData.id, updatePayload);
 
-await updateDoc(doc(db, 'pictures', editData.id), updatePayload);
+
+await updateDoc(doc(getFirestore(app), 'pictures', editData.id), updatePayload);
 
 
       // Update local state with the new editData
@@ -274,7 +268,7 @@ await updateDoc(doc(db, 'pictures', editData.id), updatePayload);
                   <button
                     className="btn btn-outline-warning"
                     onClick={() => {
-                      console.log("Updating picture with data:", editData);
+
 
   setEditData({ ...selectedPicture }); // ✅ this is what enables editing
   setIsEditing(true);

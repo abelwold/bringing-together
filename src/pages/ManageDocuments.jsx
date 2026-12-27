@@ -1,9 +1,10 @@
+import {releaseFile} from "../privateFiles";
 import {useMemberNames} from "../useMemberNames";
 import {uploadsEnabled} from "../uploads";
 import { records, memberId } from "../private";
 import React, { useState, useEffect } from 'react';
 import { Button, Form, Card, Row, Col, Modal } from 'react-bootstrap';
-import { toast, ToastContainer } from 'react-toastify';
+import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { getFirestore, getDocs, updateDoc, deleteDoc, doc } from 'firebase/firestore';
 import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage';
@@ -42,13 +43,14 @@ function ManageDocuments() {
     setFilteredDocs(docs);
   }, [search, selectedCategory, documents]);
 
-  const handleDelete = (id) => {
+  const handleDelete = (id,attachment) => {
     const ConfirmToast = () => (
       <div>
         <div>Are you sure you want to delete this document?</div>
         <div className="mt-2 d-flex justify-content-end">
           <button className="btn btn-sm btn-danger me-2" onClick={async () => {
-            await deleteDoc(doc(db, 'documents', id));
+            try{await deleteDoc(doc(db, 'documents', id));}catch{toast.error("Could not delete the record.");return;}
+            await releaseFile('documents','fileUrl','documents',attachment);
             setDocuments(prev => prev.filter(doc => doc.id !== id));
             toast.dismiss();
             toast.success('Document deleted!');
@@ -70,6 +72,7 @@ function ManageDocuments() {
     try {
       const ref = doc(db, 'documents', editData.id);
       const updatedData = { ...editData };
+      if(!updatedData.title.trim())return toast.error("Enter a document title.");
 
       if (newFile && newFile.type === 'application/pdf') {
         const fileRef = storageRef(storage, `private/${memberId()}/documents/${Date.now()}-${newFile.name}`);
@@ -81,6 +84,7 @@ function ManageDocuments() {
 
       delete updatedData.id;
       await updateDoc(ref, updatedData);
+      if(newFile)await releaseFile('documents','fileUrl','documents',editData.fileUrl);
       setDocuments(prev => prev.map(doc => doc.id === editData.id ? { ...doc, ...updatedData } : doc));
       setShowModal(false);
       toast.success('Document updated successfully!');
@@ -127,7 +131,7 @@ function ManageDocuments() {
                     <Button size="sm" variant="warning" className="me-2" onClick={() => handleEdit(doc)}>
                       <i className="bi bi-pencil" />
                     </Button>
-                    <Button size="sm" variant="danger" onClick={() => handleDelete(doc.id)}>
+                    <Button size="sm" variant="danger" onClick={() => handleDelete(doc.id,doc.fileUrl)}>
                       <i className="bi bi-trash" />
                     </Button>
                   </div>
@@ -200,7 +204,7 @@ function ManageDocuments() {
         </Modal.Footer>
       </Modal>
 
-      <ToastContainer />
+
     </div>
   );
 }

@@ -1,12 +1,28 @@
+import {releaseFile} from "../privateFiles";
 import {uploadsEnabled} from "../uploads";
 import { records, memberId } from "../private";
 // /pages/WealthTimeline.jsx
 import React, { useEffect, useState } from 'react';
 import { getFirestore, getDocs, deleteDoc, doc, updateDoc } from 'firebase/firestore';
-import { getStorage, ref, deleteObject, uploadBytes, getDownloadURL } from 'firebase/storage';
+import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { app } from '../firebase';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import { useNavigate } from 'react-router-dom';
+
+function AssetBars({items,field}) {
+  const groups=new Map();
+  for(const item of items){
+    const label=(field==="year"?String(item.year).slice(0,4):item.type)+" · "+item.currency;
+    groups.set(label,(groups.get(label)||0)+item.value);
+  }
+  const max=Math.max(1,...groups.values());
+  return <div className="col-md-6"><div className="card p-3">
+    <h6>{field==="year"?"Value by year":"Value by asset type"}</h6>
+    {[...groups].map(([label,total])=><div key={label} className="my-2">{label} {total.toLocaleString()}
+      <div style={{height:10,borderRadius:6,width:100*total/max+"%",background:"#236652"}}/>
+    </div>)}
+  </div></div>;
+}
 
 const WealthTimeline = () => {
   const db = getFirestore(app);
@@ -18,8 +34,6 @@ const WealthTimeline = () => {
   const [typeFilter, setTypeFilter] = useState('all');
   const [ownershipFilter, setOwnershipFilter] = useState('all');
   const [locationFilter, setLocationFilter] = useState('all');
-  const [chartUrl, setChartUrl] = useState('');
-  const [yearChartUrl, setYearChartUrl] = useState('');
   const [editAsset, setEditAsset] = useState(null);
   const [showEditModal, setShowEditModal] = useState(false);
   const [showChartsOnly, setShowChartsOnly] = useState(false);
@@ -31,7 +45,7 @@ const WealthTimeline = () => {
     data.sort((a, b) => parseInt(a.year) - parseInt(b.year));
     setAssets(data);
     setFiltered(data);
-    generateCharts(data);
+
   };
 
   useEffect(() => {
@@ -46,12 +60,12 @@ const WealthTimeline = () => {
     setFiltered(data);
   }, [typeFilter, ownershipFilter, locationFilter, assets]);
 
-  const handleDelete = async (id, filePath) => {
+  const handleDelete = async (id, documentUrl) => {
     const confirmed = window.confirm("Are you sure you want to delete this asset?");
     if (!confirmed) return;
     try {
       await deleteDoc(doc(db, 'familyAssets', id));
-      if (filePath) await deleteObject(ref(storage, filePath));
+      await releaseFile('familyAssets','documentUrl','documents',documentUrl);
       fetchAssets();
       alert('Deleted successfully');
     } catch (err) {
@@ -67,9 +81,11 @@ const WealthTimeline = () => {
 
   const handleUpdate = async () => {
     try {
-      const { id, filePath: oldFilePath, ...updatedData } = editAsset;
+      const { id, ...updatedData } = editAsset;
+      if (!String(updatedData.value).trim() || !Number.isFinite(Number(updatedData.value)) || Number(updatedData.value)<0) return alert("Enter a valid asset value.");
+      updatedData.value=Number(updatedData.value);
       if (newFile) {
-        if (oldFilePath) await deleteObject(ref(storage, oldFilePath));
+
         const newPath = `private/${memberId()}/documents/${Date.now()}-${newFile.name}`;
         const storageRef = ref(storage, newPath);
         await uploadBytes(storageRef, newFile);
@@ -78,6 +94,7 @@ const WealthTimeline = () => {
         updatedData.filePath = newPath;
       }
       await updateDoc(doc(db, 'familyAssets', id), updatedData);
+      if(newFile)await releaseFile('familyAssets','documentUrl','documents',editAsset.documentUrl);
       setShowEditModal(false);
       setNewFile(null);
       fetchAssets();
@@ -86,33 +103,6 @@ const WealthTimeline = () => {
       console.error(error);
       alert('Update failed');
     }
-  };
-
-  const generateCharts = (data) => {
-    const typeTotals = {}, yearTotals = {};
-    data.forEach(item => {
-      const type = item.type || 'Unknown';
-      const year = item.year || 'N/A';
-      const value = parseFloat(item.value) || 0;
-      typeTotals[type] = (typeTotals[type] || 0) + value;
-      yearTotals[year] = (yearTotals[year] || 0) + value;
-    });
-    const typeChart = {
-      type: 'bar',
-      data: {
-        labels: Object.keys(typeTotals),
-        datasets: [{ label: 'Value by Type', data: Object.values(typeTotals), backgroundColor: 'rgba(54, 162, 235, 0.6)' }]
-      }
-    };
-    const yearChart = {
-      type: 'bar',
-      data: {
-        labels: Object.keys(yearTotals),
-        datasets: [{ label: 'Value by Year', data: Object.values(yearTotals), backgroundColor: 'rgba(255, 99, 132, 0.6)' }]
-      }
-    };
-    setChartUrl(`https://quickchart.io/chart?c=${encodeURIComponent(JSON.stringify(typeChart))}`);
-    setYearChartUrl(`https://quickchart.io/chart?c=${encodeURIComponent(JSON.stringify(yearChart))}`);
   };
 
   const exportToCSV = () => {
@@ -203,10 +193,10 @@ const WealthTimeline = () => {
                   <div className="small text-muted mt-2" style={{ maxHeight: '50px', overflowY: 'auto' }}>{item.note}</div>
                 </div>
                 <div className="d-flex justify-content-between mt-auto pt-3">
-                  <button className="btn btn-sm btn-outline-primary" onClick={() => { setEditAsset(item); setShowEditModal(true); }}>
+                  <button className="btn btn-sm btn-outline-primary" onClick={() => { setNewFile(null); setEditAsset(item); setShowEditModal(true); }}>
                     <i className="bi bi-pencil-square me-1"></i> Edit
                   </button>
-                  <button className="btn btn-sm btn-outline-danger" onClick={() => handleDelete(item.id, item.filePath)}>
+                  <button className="btn btn-sm btn-outline-danger" onClick={() => handleDelete(item.id, item.documentUrl)}>
                     <i className="bi bi-trash me-1"></i> Delete
                   </button>
                 </div>
@@ -217,26 +207,7 @@ const WealthTimeline = () => {
       )}
 
       <div className="row g-3">
-        {chartUrl && (
-          <div className="col-md-6">
-            <div className="card shadow-sm">
-              <div className="card-body">
-                <h6 className="card-title text-center">Value by Asset Type</h6>
-                <img src={chartUrl} alt="Chart by Type" className="img-fluid" />
-              </div>
-            </div>
-          </div>
-        )}
-        {yearChartUrl && (
-          <div className="col-md-6">
-            <div className="card shadow-sm">
-              <div className="card-body">
-                <h6 className="card-title text-center">Value by Year</h6>
-                <img src={yearChartUrl} alt="Chart by Year" className="img-fluid" />
-              </div>
-            </div>
-          </div>
-        )}
+        {filtered.length>0 && <><AssetBars items={filtered} field="type"/><AssetBars items={filtered} field="year"/></>}
       </div>
 
       {showEditModal && editAsset && (
@@ -249,7 +220,7 @@ const WealthTimeline = () => {
                   <div className="col-md-6 mb-2" key={field}>
                     <input
                       name={field}
-                      value={editAsset[field] || ''}
+                      value={editAsset[field] ?? ''}
                       onChange={handleEditChange}
                       className="form-control"
                       placeholder={field.charAt(0).toUpperCase() + field.slice(1)}

@@ -21,17 +21,22 @@ export default function EditResidenceModal({ residence, onClose }) {
     if (!file) return;
     setUploading(true);
     const imageRef = ref(storage, `private/${memberId()}/residence_photos/${residence.id}.jpg`);
-    await uploadBytes(imageRef, file);
+    try{await uploadBytes(imageRef, file);
     const downloadURL = await getDownloadURL(imageRef);
     setFormData(prev => ({ ...prev, photoUrl: downloadURL }));
-    setUploading(false);
+    }catch{alert("Could not upload photo.");}finally{setUploading(false);}
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const docRef = doc(db, "residences", residence.id);
-    await updateDoc(docRef, formData);
-    onClose();
+    if(!formData.location.trim()|| !formData.from || (formData.to && formData.from>formData.to))return alert("Check the location and date range.");
+    try{
+      const data={...formData};
+      delete data.id;
+      await updateDoc(docRef,data);
+      onClose();
+    }catch{alert("Could not save your residence.");}
   };
 
   return (
@@ -59,10 +64,10 @@ export default function EditResidenceModal({ residence, onClose }) {
     <input name="location" value={formData.location} onChange={handleChange} style={inputStyle} />
 
     <label>From</label>
-    <input name="from" value={formData.from} onChange={handleChange} style={inputStyle} />
+    <input type="date" name="from" value={formData.from} onChange={handleChange} style={inputStyle} />
 
     <label>To</label>
-    <input name="to" value={formData.to} onChange={handleChange} style={inputStyle} />
+    <input type="date" name="to" value={formData.to} onChange={handleChange} style={inputStyle} />
 
     <label>Description</label>
     <textarea name="description" value={formData.description} onChange={handleChange} style={inputStyle} />

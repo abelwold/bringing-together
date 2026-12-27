@@ -1,16 +1,12 @@
+import {googleLogin,saveProfile} from "../profile";
 import React, { useState } from "react";
 import {
   getAuth,
   createUserWithEmailAndPassword,
   updateProfile,
   sendEmailVerification,
-  getAdditionalUserInfo,
-  signInWithPopup,
-  GoogleAuthProvider,
 } from "firebase/auth";
-import { getFirestore, doc, setDoc } from "firebase/firestore";
 import { useNavigate, Link } from "react-router-dom";
-import { app } from "../firebase";
 import { FaGoogle } from "react-icons/fa";
 
 function SignUp() {
@@ -24,7 +20,6 @@ function SignUp() {
 
   const navigate = useNavigate();
   const auth = getAuth();
-  const db = getFirestore(app);
 
   const handleSignup = async (e) => {
     e.preventDefault();
@@ -51,23 +46,20 @@ function SignUp() {
       const userCredential = await createUserWithEmailAndPassword(auth, email.trim(), password);
       const user = userCredential.user;
 
-      await updateProfile(user, { displayName: name });
-
-
-      await setDoc(doc(db, "users", user.uid), {
-        name,
-        email: user.email,
-        role: "user",
-        createdAt: new Date(),
-      });
-
-      await sendEmailVerification(user);
-      setMessage({
-        type: "success",
-        text: "Account created. Verification email sent.",
-      });
-
-      setTimeout(() => navigate("/"), 2500);
+      try{
+        await updateProfile(user,{displayName:name.trim()});
+        await saveProfile(user);
+      }catch{
+        setMessage({type:"warning",text:"Your account was created. Complete your profile in Private space."});
+        return;
+      }
+      try{
+        await sendEmailVerification(user);
+        setMessage({type:"success",text:"Account created. Verification email sent."});
+      }catch{
+        setMessage({type:"warning",text:"Account created. Resend verification from Private space."});
+      }
+      setTimeout(()=>navigate("/",{replace:true}),1800);
     } catch (err) {
       const friendly =
         {
@@ -82,24 +74,11 @@ function SignUp() {
     }
   };
 
-  const handleSocialSignup = async (provider) => {
+  const handleSocialSignup = async () => {
     try {
       setLoading(true);
-      const result = await signInWithPopup(auth, provider);
-      const user = result.user;
-
-      if (getAdditionalUserInfo(result)?.isNewUser) await setDoc(
-        doc(db, "users", user.uid),
-        {
-          name: user.displayName || "Member",
-          email: user.email,
-          role: "user",
-          createdAt: new Date(),
-        },
-        { merge: true }
-      );
-
-      navigate("/");
+      await googleLogin();
+      navigate("/",{replace:true});
     } catch {
       setMessage({ type: "danger", text: "Social signup failed" });
     } finally {
@@ -133,7 +112,7 @@ function SignUp() {
 
           {message && (
             <div className={`alert alert-${message.type} py-2 small`}>
-              {message.text}
+              {message.text} {message.type==="warning" && <Link to="/space">Private space</Link>}
             </div>
           )}
 
@@ -142,7 +121,7 @@ function SignUp() {
               <label className="form-label small text-muted">Full name</label>
               <input
                 className="form-control form-control-lg"
-                value={name}
+                maxLength={150} value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
               />
@@ -209,7 +188,7 @@ function SignUp() {
           <div className="d-flex gap-2 mb-3">
             <button
               className="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2"
-              onClick={() => handleSocialSignup(new GoogleAuthProvider())}
+              disabled={loading} onClick={handleSocialSignup}
             >
               <FaGoogle /> Google
             </button>

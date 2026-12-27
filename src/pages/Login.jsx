@@ -1,3 +1,4 @@
+import {googleLogin} from "../profile";
 import React, { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
@@ -15,7 +16,7 @@ function Login() {
   const { setUser } = useContext(AuthContext);
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e,google=false) => {
     e.preventDefault();
     if (loading) return;
     setErrorMsg("");
@@ -23,11 +24,18 @@ function Login() {
     try {
       setLoading(true);
       await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
+      if(google){
+        await googleLogin();
+        navigate("/",{replace:true});
+        return;
+      }
       const userCredential = await signInWithEmailAndPassword(auth, email.trim(), password);
       setUser(userCredential.user);
-      navigate("/");
+      navigate("/",{replace:true});
     } catch (error) {
       const messages = {
+        "auth/popup-closed-by-user":"Google sign-in was canceled.",
+        "auth/popup-blocked":"Allow pop-ups to sign in with Google.",
         "auth/network-request-failed": "Check your internet connection and try again.",
         "auth/too-many-requests": "Too many attempts. Please wait a few minutes before trying again.",
         "auth/invalid-credential": "Check your email and password or reset your password below.",
@@ -126,6 +134,7 @@ function Login() {
               {loading ? "Signing in..." : "Sign in"}
             </button>
 
+            <button type="button" className="btn btn-outline-dark w-100 mt-2" disabled={loading} onClick={e=>handleSubmit(e,true)}>Continue with Google</button>
             <p className="text-center mt-4 mb-0">
               New here? <Link to="/signup">Create an account</Link>
             </p>

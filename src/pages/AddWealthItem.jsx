@@ -40,10 +40,11 @@ const AddWealthItem = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      let uploadedUrl = '';
+      let uploadedUrl = '',filePath = '';
       if (file) {
         const fileRef = ref(storage, `private/${memberId()}/documents/${uuidv4()}-${file.name}`);
         await uploadBytes(fileRef, file);
+        filePath=fileRef.fullPath;
         uploadedUrl = await getDownloadURL(fileRef);
       }
 
@@ -51,7 +52,7 @@ const AddWealthItem = () => {
         ownerId: memberId(),
         ...formData,
         value: parseFloat(formData.value),
-        documentUrl: uploadedUrl,
+        documentUrl: uploadedUrl, filePath,
         createdAt: Timestamp.now(),
       });
 
@@ -84,7 +85,7 @@ const AddWealthItem = () => {
         <div className="row">
           <div className="mb-3 col-md-6">
             <label className="form-label">Year</label>
-            <input type="Date" name="year" className="form-control" value={formData.year} onChange={handleChange} required />
+            <input type="number" min="1" max="9999" name="year" className="form-control" value={formData.year} onChange={handleChange} required />
           </div>
           <div className="mb-3 col-md-6">
             <label className="form-label">Type</label>
@@ -101,7 +102,7 @@ const AddWealthItem = () => {
           </div>
           <div className="mb-3 col-md-4">
             <label className="form-label">Value</label>
-            <input type="number" name="value" className="form-control" value={formData.value} onChange={handleChange} required />
+            <input type="number" min="0" step="0.01" name="value" className="form-control" value={formData.value} onChange={handleChange} required />
           </div>
           <div className="mb-3 col-md-4">
             <label className="form-label">Currency</label>
