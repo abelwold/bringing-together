@@ -1,24 +1,18 @@
+import { records } from "../private";
 // src/pages/ResidenceHistory.jsx
 import React, { useEffect, useState } from "react";
 import {
-  getFirestore,
-  collection,
-  getDocs,
-  query,
-  orderBy
+  getDocs
 } from "firebase/firestore";
-import { app } from "../firebase";
+
 
 export default function ResidenceHistory() {
   const [residences, setResidences] = useState([]);
 
   useEffect(() => {
     const fetchResidences = async () => {
-      const db = getFirestore(app);
-      const q = query(
-        collection(db, "residences"),
-        orderBy("from", "desc")
-      );
+
+      const q = records("residences");
 
       const snapshot = await getDocs(q);
       const list = snapshot.docs.map((doc) => ({
@@ -26,7 +20,7 @@ export default function ResidenceHistory() {
         ...doc.data()
       }));
 
-      setResidences(list);
+      setResidences(list.sort((a,b)=>new Date(b.from)-new Date(a.from)));
     };
 
     fetchResidences();

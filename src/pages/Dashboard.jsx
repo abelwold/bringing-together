@@ -1,12 +1,13 @@
+import { records } from "../private";
 // src/pages/Dashboard.jsx
 
 import React, { useState, useEffect} from 'react';
 import WorldMapChart from '../WorldMapChart';
-import { getFirestore, collection, getDocs } from 'firebase/firestore';
+import { getFirestore, getDocs } from 'firebase/firestore';
 import { app } from '../firebase';
 import ResidenceHistory from "./ResidenceHistory";
 import DashboardReminders from './DashboardReminders';
-import { query, orderBy, limit } from "firebase/firestore";
+
 
 
 
@@ -29,7 +30,7 @@ function Dashboard() {
 useEffect(() => {
   const fetchUpcomingTravel = async () => {
     const db = getFirestore(app);
-    const travelsRef = collection(db, "travels");
+    const travelsRef = records("travels");
     const snapshot = await getDocs(travelsRef);
 
     const today = new Date();
@@ -67,7 +68,7 @@ const getDaysLeft = (dateString) => {
 useEffect(() => {
   const fetchPictureStats = async () => {
     const db = getFirestore(app);
-    const snapshot = await getDocs(collection(db, "pictures"));
+    const snapshot = await getDocs(records("pictures"));
     setPictureCount(snapshot.size);
   };
   fetchPictureStats();
@@ -78,15 +79,15 @@ useEffect(() => {
 useEffect(() => {
   const fetchRecentPicture = async () => {
     const db = getFirestore(app);
-    const picturesRef = collection(db, "pictures");
+    const picturesRef = records("pictures");
 
-    const q = query(picturesRef, orderBy("createdAt", "desc"), limit(1));
+    const q = picturesRef;
     const snapshot = await getDocs(q);
 
     console.log("Picture snapshot size:", snapshot.size);
 
     if (!snapshot.empty) {
-      const docData = snapshot.docs[0].data();
+      const docData = snapshot.docs.map(d=>d.data()).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0))[0];
       console.log("Fetched picture doc:", docData);
       setRecentPicture(docData);
     } else {
@@ -102,9 +103,9 @@ useEffect(() => {
 useEffect(() => {
   const fetchTravelCount = async () => {
     console.log("Fetching travel count for:", selectedPerson);
-    
+
     const db = getFirestore(app);
-    const querySnapshot = await getDocs(collection(db, "travels"));
+    const querySnapshot = await getDocs(records("travels"));
 
  let filtered;
 const validTravelers = ['Father', 'Mother', 'Winta', 'Abel', 'Hiyab'];
@@ -131,7 +132,7 @@ if (selectedPerson === "All") {
 useEffect(() => {
   const fetchTravelTypes = async () => {
     const db = getFirestore(app);
-    const querySnapshot = await getDocs(collection(db, "travels"));
+    const querySnapshot = await getDocs(records("travels"));
 
     const typeCounts = {};
 
@@ -152,8 +153,8 @@ useEffect(() => {
   const fetchRecentActivity = async () => {
     const db = getFirestore(app);
 
-    const travelSnapshot = await getDocs(collection(db, "travels"));
-    const pictureSnapshot = await getDocs(collection(db, "pictures")); // Optional, if exists
+    const travelSnapshot = await getDocs(records("travels"));
+    const pictureSnapshot = await getDocs(records("pictures")); // Optional, if exists
 
     const activities = [];
 
@@ -187,7 +188,7 @@ useEffect(() => {
 useEffect(() => {
   const fetchMapChartData = async () => {
     const db = getFirestore(app);
-    const querySnapshot = await getDocs(collection(db, "travels"));
+    const querySnapshot = await getDocs(records("travels"));
 
     const validTravelers = ['Father', 'Mother', 'Winta', 'Abel', 'Hiyab'];
 
@@ -221,7 +222,7 @@ useEffect(() => {
 
 
   return (
-    
+
 
   <div className="container-fluid py-4" style={{ maxWidth: "1400px" }}>
     {/* Header */}
@@ -461,7 +462,7 @@ useEffect(() => {
   </div>
 );
 
-  
+
 }
 
 export default Dashboard;

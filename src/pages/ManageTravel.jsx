@@ -1,7 +1,8 @@
+import { records } from "../private";
 // Converted ManageTravel.jsx to Card-Based Layout with Pagination and Filters
 import React, { useState, useEffect, useContext } from 'react';
 import { Card, Row, Col, Button, Modal, Form, Pagination } from 'react-bootstrap';
-import { getFirestore, collection, query, where, getDocs, deleteDoc, doc, updateDoc } from 'firebase/firestore';
+import { getFirestore, query, where, getDocs, deleteDoc, doc, updateDoc } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import { AuthContext } from '../context/AuthContext';
 
@@ -44,7 +45,7 @@ const getVisiblePages = () => {
   useEffect(() => {
     const fetchTravels = async () => {
       try {
-        const q = collection(db, 'travels'); // no filter
+        const q = records("travels");
         const snapshot = await getDocs(q);
         const travelList = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
         setTravels(travelList);

@@ -1,3 +1,5 @@
+import {uploadsEnabled} from "../uploads";
+import { memberId } from "../private";
 import React, { useState } from "react";
 import { doc, updateDoc } from "firebase/firestore";
 import { db, storage } from "../firebase";
@@ -18,7 +20,7 @@ export default function EditResidenceModal({ residence, onClose }) {
   const handleImageUpload = async (file) => {
     if (!file) return;
     setUploading(true);
-    const imageRef = ref(storage, `residence_photos/${residence.id}.jpg`);
+    const imageRef = ref(storage, `private/${memberId()}/residence_photos/${residence.id}.jpg`);
     await uploadBytes(imageRef, file);
     const downloadURL = await getDownloadURL(imageRef);
     setFormData(prev => ({ ...prev, photoUrl: downloadURL }));
@@ -66,12 +68,12 @@ export default function EditResidenceModal({ residence, onClose }) {
     <textarea name="description" value={formData.description} onChange={handleChange} style={inputStyle} />
 
     <label>Upload Picture</label>
-    <input
+    {uploadsEnabled ? <input
       type="file"
       accept="image/*"
       onChange={(e) => handleImageUpload(e.target.files[0])}
       style={{ marginBottom: "1rem" }}
-    />
+    /> : <small>Attachments are awaiting file storage setup.</small>}
 
     {uploading && <p>Uploading image...</p>}
 

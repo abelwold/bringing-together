@@ -219,7 +219,9 @@
 
 
 .login-shell {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
   width: 100%;
   display: flex;
   background: #f6f7fb;
@@ -227,18 +229,20 @@
 
 
 .login-left {
+  position: sticky;
+  top: 0;
+  background-color: #17473f;
   flex: 1;
-  background-image: url("/images/login-art.jpg");
+  background-image: url("/images/widok-z-gory-rodziny-piekny-dom-martwa.jpg");
   background-size: cover;
   background-position: center;
-  position: relative;
 }
 
 .login-left::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: linear-gradient(transparent, rgba(6, 32, 30, .92));
 }
 
 .login-left-inner {
@@ -277,11 +281,13 @@
 }
 
 .login-right {
+  min-height: 100%;
+  height: fit-content;
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 22px;
+  padding: clamp(12px, 3vw, 32px);
 }
 
 .login-card {
@@ -298,4 +304,16 @@
   height: 64px;
   object-fit: contain;
   margin-bottom: 10px;
+}
+
+.login-card .btn-dark {
+  --bs-btn-bg: #17594f;
+  --bs-btn-border-color: #17594f;
+  --bs-btn-hover-bg: #104239;
+}
+
+.login-card a:not(.btn) { color: #155e54; }
+
+@media (max-width: 480px) {
+  .login-card { padding: 20px 16px; }
 }

@@ -1,13 +1,15 @@
+import {uploadsEnabled} from "../uploads";
+import { memberId } from "../private";
 import React, { useState, useEffect, useContext } from 'react';
 import { getFirestore, doc, getDoc, updateDoc } from 'firebase/firestore';
-import { getAuth, updateProfile } from 'firebase/auth';
+import { updateProfile } from 'firebase/auth';
 import { AuthContext } from '../context/AuthContext';
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 
 
 function EditProfile() {
- const { user, setUser } = useContext(AuthContext);
-  const [userData, setUserData] = useState(null);
+ const { user } = useContext(AuthContext);
+
   const [name, setName] = useState('');
   const [bio, setBio] = useState('');
   const [role, setRole] = useState('');
@@ -25,7 +27,7 @@ function EditProfile() {
 
       if (docSnap.exists()) {
         const data = docSnap.data();
-        setUserData(data);
+
         setName(data.name || '');
         setBio(data.bio || '');
         setRole(data.role || 'user');
@@ -54,12 +56,12 @@ const handleSave = async (e) => {
   try {
     const db = getFirestore();
     const userRef = doc(db, 'users', user.uid);
-    const updates = { name, bio, role };
+    const updates = { name, bio };
 
     // Upload photo if selected
     if (photo) {
       const storage = getStorage();
-      const photoRef = ref(storage, `profilePictures/${user.uid}`);
+      const photoRef = ref(storage, `private/${memberId()}/profilePictures/${user.uid}`);
       await uploadBytes(photoRef, photo);
       const photoURL = await getDownloadURL(photoRef);
 
@@ -69,7 +71,7 @@ const handleSave = async (e) => {
         displayName: name,
         photoURL: photoURL,
       });
-      setUser({ ...user });
+
     } else {
       await updateProfile(user, { displayName: name });
     }
@@ -99,7 +101,7 @@ const handleSave = async (e) => {
             className="rounded-circle mb-2"
             style={{ width: '100px', height: '100px', objectFit: 'cover' }}
           />
-          <input type="file" onChange={handleImageChange} className="form-control" />
+          {uploadsEnabled ? <input type="file" onChange={handleImageChange} className="form-control" /> : <small>Attachments are awaiting file storage setup.</small>}
         </div>
 
         <div className="mb-3">
@@ -124,18 +126,7 @@ const handleSave = async (e) => {
 
         <div className="mb-3">
           <label>Role</label>
-          {userData?.role === 'admin' ? (
-            <select
-              className="form-select"
-              value={role}
-              onChange={(e) => setRole(e.target.value)}
-            >
-              <option value="user">User</option>
-              <option value="admin">Admin</option>
-            </select>
-          ) : (
-            <input className="form-control" value={role} disabled />
-          )}
+          <input className="form-control" value={role} disabled />
         </div>
 
         <button className="btn btn-primary w-100" type="submit" disabled={saving}>

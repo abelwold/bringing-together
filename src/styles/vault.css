@@ -1,0 +1,55 @@
+.bt .profile-vault {width:100%;margin:16px 0;padding:12px;border-radius:10px;background:#eef5ef;color:#18604e;font-weight:600}
+.profile-vault svg:last-child {margin-left:auto}
+.bt .history-memory {font-size:13px;font-weight:600;color:#16604e;flex-wrap:wrap;margin:10px 0}
+.history-memory img {width:120px;border-radius:10px}
+.vault-heading,.vault-tools,.vault-filters,.vault-tags,.vault-caption>div,.vault-tools label {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vault-heading,.vault-caption>div {justify-content:space-between}
+.vault-heading h2 {margin:0;font:30px Georgia;letter-spacing:-1px}
+.vault-tools {margin:20px 0}
+.vault-tools label,.vault-tools select,.vault-form input,.vault-form textarea {background:#fff;border:1px solid #dfe6de;border-radius:10px;padding:10px;color:#345548;font-size:13px}
+.vault-tools label {margin-left:auto;gap:6px;flex-wrap:nowrap}
+.vault-tools label svg {width:16px}
+.vault-tools input {background:none;border:none;width:130px}
+.vault-filters button,.vault-tags button {padding:9px 13px;border:1px solid #dfe6de;border-radius:30px;color:#405b51;background:white;font-size:13px;font-weight:500;gap:7px}
+.vault-filters button[aria-pressed=true],.vault-tags button[aria-pressed=true]{background:#174f42;color:white;border-color:#174f42}
+.vault-gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.vault .vault-card {display:block;border-radius:18px;border:1px solid #e1e6df;background:white;overflow:hidden;text-align:left;box-shadow:0 3px 9px #19372905;transition:box-shadow .18s}
+.vault .vault-card:hover {box-shadow:0 6px 16px #163c3022}
+.vault-cover {position:relative;display:grid;place-items:center;aspect-ratio:1.88;background:#eadcc4}
+.vault-cover img {width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.vault-cover>span {position:absolute;left:14px;top:14px;display:flex;gap:5px;align-items:center;background:#fffcf4ef;border-radius:8px;font-size:12px;font-weight:600;padding:5px 9px}
+.vault-cover>span svg {width:15px;height:15px}
+.vault-cover>i {position:absolute;border-radius:50%;background:#fffffff2;box-shadow:0 3px 16px #002f2444}
+.vault-cover>i svg {fill:#195547;width:19px}
+.vault-cover.Voice {background:linear-gradient(120deg,#285f52,#143b34)}
+.sound-bars {display:flex;align-items:center;justify-content:space-between;width:91%}
+.sound-bars span {width:1%;border-radius:3px;background:#a2d0b6}
+.vault-caption {padding:17px 18px}
+.vault-caption b {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px;letter-spacing:-.3px;font-weight:600}
+.vault-caption>div {color:#64776e;font-size:13px;margin-top:8px;min-height:30px}
+.vault-caption .faces i,.vault-tags i {width:31px;height:31px;border-radius:50%;font-size:11px;font-weight:600}
+.vault-caption .faces i+i {margin-left:-8px}
+.vault-form,.vault-detail {width:min(100%,760px);margin:auto;overflow-wrap:anywhere}
+.vault-form label {display:block;font-weight:500;margin:15px 0}
+.vault-form input,.vault-form textarea {display:block;width:100%;margin-top:5px;font-weight:400}
+.vault-tags {margin:12px 0 24px}
+.vault-tags button {padding:5px 12px 5px 5px}
+.vault-form .record {color:#964329;font-weight:600;margin-bottom:12px}
+.vault-media {background:#f4f6f1;padding:14px;border-radius:12px;margin:12px 0}
+.vault-media img,.vault-media video,.vault-media iframe,.vault-form audio,.vault-media audio {display:block;width:100%;max-height:65vh;object-fit:contain}
+.vault-media iframe {height:60vh}
+.vault-media a {margin-top:14px;font-size:13px}
+.vault-detail p {white-space:pre-wrap}
+@media(max-width:1250px){.vault-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.vault-tools label{margin-left:0}}
+@media(max-width:660px){
+.vault-gallery{grid-template-columns:100%}
+.vault-heading h2{font-size:23px}
+.vault-heading .solid{font-size:12px;padding:9px;gap:4px}
+.bt .tree-tabs{gap:2px;justify-content:space-between}
+.tree-tabs button{font-size:13px;padding:8px 4px;gap:4px}
+.tree-tabs svg{width:16px}
+.vault-filters{gap:6px}
+.vault-filters button{padding:7px 10px;font-size:12px}
+.vault-tools select{max-width:42%}
+.vault-tools input{width:102px}
+}

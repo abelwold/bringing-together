@@ -1,0 +1,58 @@
+.bt .legacy-banner {background:linear-gradient(90deg,#0c322dd9,#0c322d60 43%,transparent 68%),url('/images/legacy.png') right center/cover;color:#fff;padding:32px 4%;border:0}
+.legacy-banner small {display:flex;align-items:center;gap:8px;color:#f1d398;margin:0;font-size:11px;letter-spacing:2px}
+.legacy-banner h1 {font:clamp(38px,4vw,58px)/1.15 Georgia;letter-spacing:-1.6px;margin:9px 0}
+.bt .legacy-banner p {font-size:15px;max-width:min(46%,390px);color:#fff8e9;line-height:1.55}
+.legacy-banner button {padding:11px 17px;border-radius:10px;background:#ffe8b9;color:#183a2d;font-weight:600;gap:7px}
+.legacy-grid {display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:20px;align-items:start}
+.legacy-grid section {min-width:0}
+.legacy-grid .history-filters {margin:14px 0}
+.bt .legacy-row {width:100%;text-align:left;padding:17px 0;border-top:1px solid #e8eee8;gap:14px;border-radius:0}
+.legacy-row:hover {background:#fafbf8}
+.legacy-row div {min-width:0;overflow-wrap:anywhere}
+.legacy-row b {font-weight:600;font-size:16px}
+.legacy-row div span {display:flex;align-items:center;gap:5px;font-size:13px;margin-top:3px;color:#65786f}
+.legacy-row div+div {font-size:12px;margin-left:auto;white-space:nowrap;color:#566b61;text-align:right}
+.legacy-row div+div span {font-weight:600;justify-content:flex-end;color:#9b6627;margin:0 0 3px}
+.legacy-row .released span {color:#21755e}
+.legacy-row span svg {width:14px;height:14px}
+.legacy-row>svg {width:16px;color:#81988c}
+.bt .legacy-Letter {background:#fbefd9;color:#946426}
+.bt .legacy-Life {background:#eee9f8;color:#765692}
+.legacy-next {text-align:center;overflow-wrap:anywhere}
+.bt .legacy-next h2 {justify-content:flex-start;gap:9px;font-size:17px}
+.legacy-faces {display:flex;justify-content:center;margin:26px auto 15px}
+.bt .legacy-faces i {width:74px;height:74px;border:3px solid white;box-shadow:0 0 0 1px #e3cb99;font-size:22px}
+.legacy-faces i+i {margin-left:-13px}
+.legacy-next h3 {font:23px Georgia;margin-bottom:6px;letter-spacing:-.4px}
+.legacy-next b {display:block;font:32px Georgia;color:#185845;margin:22px auto 4px}
+.legacy-info,.legacy-note {padding:14px;border-radius:11px;background:#f6f5ee;color:#52665a;font-size:13px;text-align:left;line-height:1.55}
+.legacy-info {display:flex;gap:10px;margin-top:23px}
+.legacy-dates {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.legacy-dates label {min-width:0}
+.legacy-dates select {width:100%;border-radius:8px;border:1px solid #dfe6de;padding:10px;margin-top:4px;font-size:14px}
+.legacy-compose .legacy-note {margin:18px 0}
+.legacy-open {max-width:760px;width:100%;margin:auto;overflow-wrap:anywhere}
+.legacy-letter {font:19px/1.8 Georgia;white-space:pre-wrap;padding:28px;background:#faf5eb;border-radius:12px}
+.legacy-open audio {width:100%}
+.bt .vault-legacy {margin-left:auto;color:#235d4a;border:1px solid #cbdbd0;padding:10px;border-radius:10px;background:white;gap:7px}
+@media(max-width:980px){
+.legacy-grid {grid-template-columns:100%}
+.legacy-banner {background-position:66% center!important}
+}
+@media(max-width:680px){
+.bt .tree-tabs {gap:0;justify-content:space-between}
+.bt .tree-tabs button {font-size:12px;gap:3px;padding-inline:3px}
+.bt .tree-tabs svg {display:none}
+.bt .legacy-banner {padding:22px 18px;background-image:linear-gradient(90deg,#092b23fa 10%,#102d23c9 46%,#0f2d2005),url('/images/legacy.png');background-position:66% center!important}
+.legacy-banner h1 {font-size:32px}
+.bt .legacy-banner p {max-width:68%;font-size:13px}
+.legacy-row>svg {display:none}
+.bt .legacy-row {gap:9px}
+.legacy-row b {font-size:14px}
+.legacy-row div span {font-size:12px}
+.legacy-row i {width:36px;height:36px}
+.legacy-dates {grid-template-columns:100%;gap:0}
+.bt .vault-legacy {margin:0;font-size:12px}
+.vault-heading h2 {width:100%}
+}
+.legacy-dates select {background:white;color:#23483e;color-scheme:light}

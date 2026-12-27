@@ -1,6 +1,8 @@
+import {uploadsEnabled} from "../uploads";
+import { records, memberId } from "../private";
 // /pages/WealthTimeline.jsx
 import React, { useEffect, useState } from 'react';
-import { getFirestore, collection, getDocs, deleteDoc, doc, updateDoc } from 'firebase/firestore';
+import { getFirestore, getDocs, deleteDoc, doc, updateDoc } from 'firebase/firestore';
 import { getStorage, ref, deleteObject, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { app } from '../firebase';
 import 'bootstrap-icons/font/bootstrap-icons.css';
@@ -24,7 +26,7 @@ const WealthTimeline = () => {
   const [newFile, setNewFile] = useState(null);
 
   const fetchAssets = async () => {
-    const querySnapshot = await getDocs(collection(db, 'familyAssets'));
+    const querySnapshot = await getDocs(records("familyAssets"));
     const data = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
     data.sort((a, b) => parseInt(a.year) - parseInt(b.year));
     setAssets(data);
@@ -68,7 +70,7 @@ const WealthTimeline = () => {
       const { id, filePath: oldFilePath, ...updatedData } = editAsset;
       if (newFile) {
         if (oldFilePath) await deleteObject(ref(storage, oldFilePath));
-        const newPath = `documents/${Date.now()}-${newFile.name}`;
+        const newPath = `private/${memberId()}/documents/${Date.now()}-${newFile.name}`;
         const storageRef = ref(storage, newPath);
         await uploadBytes(storageRef, newFile);
         const downloadUrl = await getDownloadURL(storageRef);
@@ -268,7 +270,7 @@ const WealthTimeline = () => {
               )}
               <div className="mb-2">
                 <label className="form-label">Replace Document (optional):</label>
-                <input type="file" accept="application/pdf,image/*" className="form-control" onChange={(e) => setNewFile(e.target.files[0])} />
+                {uploadsEnabled ? <input type="file" accept="application/pdf,image/*" className="form-control" onChange={(e) => setNewFile(e.target.files[0])} /> : <small>Attachments are awaiting file storage setup.</small>}
               </div>
             </div>
           </div>

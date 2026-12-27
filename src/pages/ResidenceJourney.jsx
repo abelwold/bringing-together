@@ -1,6 +1,7 @@
+import { records } from "../private";
 
 import React, { useEffect, useState } from "react";
-import { onSnapshot, collection, query } from "firebase/firestore";
+import { onSnapshot, query, deleteDoc, doc } from "firebase/firestore";
 import { db } from "../firebase";
 import Lottie from "lottie-react";
 import truckAnim from "../assets/truck.json";
@@ -20,7 +21,7 @@ const [editingResidence, setEditingResidence] = useState(null);
 
 
   useEffect(() => {
-    const q = query(collection(db, "residences"));
+    const q = query(records("residences"));
     const unsubscribe = onSnapshot(q, (snapshot) => {
       const data = snapshot.docs
         .map(doc => ({ id: doc.id, ...doc.data() }))
@@ -47,7 +48,7 @@ const [editingResidence, setEditingResidence] = useState(null);
   const uniqueMembers = Array.from(new Set(residences.flatMap(r => r.members)));
 
   return (
-    
+
   <div className="page-body">
     <div style={{ padding: "2rem", backgroundColor: "#111", color: "#fff", minHeight: "100vh" }}>
       <h2 style={{ color: "#facc15", marginBottom: "1rem" }}>🚚 The Road We Took</h2>

@@ -1,0 +1,110 @@
+.bt .member-hero {padding-block:46px}
+.member-hero h1 {margin-bottom:14px}
+.space-grid,.tree-grid {display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:start}
+.space-grid>div {display:grid;gap:18px}
+.space-grid section {overflow-wrap:anywhere}
+.space-grid .bt-row {padding:17px 0;width:100%;font-size:15px;color:#294c43}
+.space-grid .bt-row div {font-size:13px;color:#60746b}
+.space-grid .bt-row b {font-size:16px;margin-bottom:4px}
+.space-grid a:nth-of-type(2) i,.bt .tone1 {background:#e8e5f7;color:#625488}
+.space-grid a:nth-of-type(3) i,.bt .tone2 {background:#fce5cd;color:#945327}
+.space-grid a:nth-of-type(4) i,.bt .tone3 {background:#daeaf7;color:#395f83}
+.space-grid button:hover,.relation:hover {color:#088060}
+.tree-top,.tree-tools,.share-line,.person>span {display:flex;align-items:center;gap:12px}
+.tree-top {flex-wrap:wrap;margin:5px 0 7px}
+.tree-top>div {margin-right:auto}
+.tree-top h1 {font:42px Georgia;letter-spacing:-1.6px}
+.tree-top p {margin:0;font-size:14px}
+.tree-top button,.bt .solid,.tree-top select {padding:11px 16px;border:1px solid #dce5de;background:white;border-radius:11px;font-weight:600;gap:8px;max-width:100%}
+.bt .solid {background:#164f42;color:white}
+.bt button:disabled {opacity:.55}
+.tree-grid {grid-template-columns:minmax(0,1fr) 295px}
+.bt .tree-board {padding:0;overflow:hidden}
+.tree-tools {padding:16px 21px;border-bottom:1px solid #dee7e1;font-weight:600;gap:9px}
+.tree-tools button {border:1px solid #dfe6de;padding:5px 7px;border-radius:8px;font-size:13px}
+.tree-tools button:first-of-type {margin-left:auto}
+.tree-scroll {overflow:auto;max-height:70vh;background:radial-gradient(#d5e0d9 1px,transparent 1px) 0 0/19px 19px,#fafcf9;padding:20px 0}
+.tree-map {position:relative;margin:auto}
+.bt .tree-map svg {width:100%;height:100%}
+.tree-map button {position:absolute;transform:translate(-50%,-50%);flex-direction:column;gap:4px;width:144px;height:120px;background:white;border:1px solid #d9e3dd;border-radius:15px;justify-content:center;box-shadow:0 4px 10px #21422909}
+.tree-map button:hover {border-color:#639c8a}
+.tree-map button[aria-pressed=true] {border:2px solid #21755e;background:#eff9f3;box-shadow:0 0 0 4px #dceee4}
+.tree-map b {max-width:132px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree-map span,.relation span {font-size:12px;color:#657c71}
+.tree-grid i {border-radius:50%;font:600 16px "Segoe UI",sans-serif}
+.person {overflow-wrap:anywhere}
+.person>i {margin:24px auto 12px;width:72px;height:72px;font-size:24px}
+.person h3 {text-align:center;font:26px Georgia;margin-bottom:21px}
+.person>span {margin:10px 0;color:#446359;font-size:13px}
+.person p {margin:17px 0;line-height:1.6}
+.person h4 {font-size:14px;border-top:1px solid #e7ece8;padding-top:20px}
+.person .relation {width:100%;padding:11px 0;gap:6px;text-align:left}
+.relation span {margin-left:auto}
+.person .remove-person {color:#954b3f;margin-top:24px;font-size:12px}
+.person label {display:block;margin-bottom:12px;font-size:13px}
+.person input,.person select,.share-line input {padding:9px;border-radius:8px;border:1px solid #cddcd4;width:100%;margin-top:5px}
+.share-line {overflow-wrap:anywhere;margin:12px 0;flex-wrap:wrap}
+.share-line input {flex:1;min-width:170px;margin:0}
+@media(max-width:900px){
+.space-grid,.tree-grid {grid-template-columns:100%}
+.tree-scroll {max-height:52vh}
+.tree-top>div {width:100%}
+.tree-top h1 {font-size:34px}
+.tree-tools {padding:12px}
+}
+@media(max-width:550px){
+.bt header:has(+.bt-body .tree-top) .bt-add button,.bt header:has(+.bt-body .member-hero) .bt-add button {font-size:0;gap:0}
+
+.bt .member-hero {padding:24px 18px 98px}
+}
+
+
+.space-grid .bt-row>svg:first-child {margin-left:0;color:#306450}
+.bt .tree-tabs,.history-filters,.history form>div {display:flex;gap:8px;flex-wrap:wrap}
+.tree-tabs {margin-top:-10px;border-bottom:1px solid #dfe6de}
+.tree-tabs button {padding:8px 14px 12px;border-radius:0;color:#60756b;border-bottom:3px solid transparent}
+.tree-tabs button[aria-pressed=true] {border-color:#1b6554;font-weight:600;color:#145545}
+.portrait img {width:100%;height:100%;border-radius:50%;object-fit:cover}
+.bt .portrait {border-radius:50%;overflow:hidden;font-style:normal}
+.bt .tree-map .portrait {width:53px;height:53px}
+.tree-map .wedding-line {position:absolute;width:44px;transform:translate(-50%,-50%);background:#d59484;height:2px;display:grid;place-items:center}
+.tree-map .wedding-line svg {position:absolute;width:23px;height:23px;border-radius:50%;padding:4px;background:#ffe8de;color:#b24a3b;fill:#ba5749;top:-11px;left:11px}
+.bt .spouse {font-size:13px;color:#934d45;text-align:left}
+.person input[type=file] {font-size:11px}
+.bt .occasions>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.occasions button {text-align:left;overflow-wrap:anywhere}
+.faces {display:flex}
+.faces i+i {margin-left:-17px;border:2px solid white}
+.bt .occasions small {display:flex;align-items:center;margin:4px 0 0;letter-spacing:0;gap:6px;font-weight:400;text-transform:none;font-size:13px;color:#516c60}
+.occasions svg {color:#b16748;width:16px}
+.history-layout {display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+.history-layout .occasions>div {grid-template-columns:100%;gap:0}
+.history-layout .occasions>div button {padding:17px 0;border-top:1px solid #edf1ec}
+.history-layout .occasions h2 {margin-bottom:20px}
+.history-filters {margin:20px 0 10px}
+.history-filters button {padding:7px 12px;background:#f3f5f2;color:#566b61;font-size:13px;border-radius:18px}
+.history-filters button[aria-pressed=true] {background:#164f42;color:white}
+.history article {display:flex;align-items:flex-start;gap:10px;padding:17px 0;position:relative;overflow-wrap:anywhere}
+.history article:not(:last-child):before {position:absolute;content:"";left:22px;top:58px;bottom:-22px;border-left:1px solid #dce5de}
+.history article>div {margin-right:auto;min-width:0;padding:0 6px}
+.history article h3 {font-size:17px;line-height:1.35;margin:5px 0;font-weight:600}
+.history time {background:none;letter-spacing:1px;color:#6b7c73;padding:0;font-size:11px}
+.history article p {white-space:pre-wrap;margin:6px 0 0;font-size:14px;line-height:1.6}
+.history article button {color:#557064}
+.history article button svg {width:16px}
+.bt .event-Wedding {background:#fae8e2;color:#ae5346}
+.bt .event-Birth {background:#f9edcf;color:#955f24}
+.history form {background:#f5f7f2;border-radius:14px;padding:16px}
+.history label {display:block}
+.history input,.history textarea {display:block;width:100%;padding:9px;border-radius:8px;border:1px solid #cddcd4;margin:4px 0 12px}
+@media(max-width:930px){
+.history-layout,.bt .occasions>div {grid-template-columns:100%}
+}
+@media(max-width:590px){
+.history article {gap:5px}
+.history article h3 {font-size:15px}
+.history article .portrait {width:29px;height:29px;font-size:11px}
+.history-filters button {padding:6px 8px;font-size:12px}
+.history-filters {gap:4px}
+.bt .history {padding:14px}
+}

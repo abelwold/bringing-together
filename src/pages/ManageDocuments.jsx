@@ -1,8 +1,10 @@
+import {uploadsEnabled} from "../uploads";
+import { records, memberId } from "../private";
 import React, { useState, useEffect } from 'react';
 import { Button, Form, Card, Row, Col, Modal } from 'react-bootstrap';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { getFirestore, collection, getDocs, updateDoc, deleteDoc, doc } from 'firebase/firestore';
+import { getFirestore, getDocs, updateDoc, deleteDoc, doc } from 'firebase/firestore';
 import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { app } from '../firebase';
 
@@ -23,7 +25,7 @@ function ManageDocuments() {
 
   useEffect(() => {
     const fetchDocuments = async () => {
-      const snapshot = await getDocs(collection(db, 'documents'));
+      const snapshot = await getDocs(records("documents"));
       const docs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       setDocuments(docs);
       setFilteredDocs(docs);
@@ -68,7 +70,7 @@ function ManageDocuments() {
       const updatedData = { ...editData };
 
       if (newFile && newFile.type === 'application/pdf') {
-        const fileRef = storageRef(storage, `documents/${Date.now()}-${newFile.name}`);
+        const fileRef = storageRef(storage, `private/${memberId()}/documents/${Date.now()}-${newFile.name}`);
         await uploadBytes(fileRef, newFile);
         const fileUrl = await getDownloadURL(fileRef);
         updatedData.fileUrl = fileUrl;
@@ -185,7 +187,7 @@ function ManageDocuments() {
               </Form.Group>
               <Form.Group className="mb-2">
                 <Form.Label>Replace PDF (optional)</Form.Label>
-                <Form.Control type="file" accept="application/pdf" onChange={(e) => setNewFile(e.target.files[0])} />
+                {uploadsEnabled ? <Form.Control type="file" accept="application/pdf" onChange={(e) => setNewFile(e.target.files[0])} /> : <small>Attachments are awaiting file storage setup.</small>}
               </Form.Group>
             </Form>
           )}

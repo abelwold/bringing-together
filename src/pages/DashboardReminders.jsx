@@ -1,5 +1,6 @@
+import { records } from "../private";
 import React, { useEffect, useState } from 'react';
-import { getFirestore, collection, getDocs } from 'firebase/firestore';
+import { getFirestore, getDocs } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import { app } from '../firebase';
 
@@ -11,7 +12,7 @@ const DashboardReminders = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const snapshot = await getDocs(collection(db, 'incomeExpenses'));
+      const snapshot = await getDocs(records("incomeExpenses"));
       const all = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       const upcoming = [];
 

@@ -1,3 +1,5 @@
+import {uploadsEnabled} from "../uploads";
+import { memberId } from "../private";
 import { useState } from 'react';
 import React from 'react';
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
@@ -33,7 +35,7 @@ function AddPicture() {
 
   try {
     const storage = getStorage(app);
-    const fileRef = ref(storage, `pictures/${Date.now()}_${formData.file.name}`);
+    const fileRef = ref(storage, `private/${memberId()}/pictures/${Date.now()}_${formData.file.name}`);
     await uploadBytes(fileRef, formData.file);
     const downloadURL = await getDownloadURL(fileRef);
 const auth = getAuth();
@@ -67,6 +69,7 @@ const user = auth.currentUser;
 };
 
 
+  if (!uploadsEnabled) return <section className="container py-5"><h2>File uploads are unavailable</h2><p>Family file storage is awaiting setup.</p><a href="/">Back to dashboard</a></section>;
   return (
     <div className="page-body">
       <h5 className="mb-4">Add Picture</h5>

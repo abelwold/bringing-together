@@ -5,13 +5,12 @@ import { getFirestore, collection, addDoc, serverTimestamp } from 'firebase/fire
 import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyAxkjscs4U9_kx6EkXITwmI0a3IM9Hi588",
-    authDomain: "bringtogether-f5014.firebaseapp.com",
-    projectId: "bringtogether-f5014",
-    storageBucket: "bringtogether-f5014.firebasestorage.app",
-    messagingSenderId: "907396873603",
-    appId: "1:907396873603:web:f4111000719fc3ba700ab6",
-    measurementId: "G-5W1RYJ3DLE"
+  "projectId": "bringing-together-family-a72d",
+  "appId": "1:556076915037:web:f3bed3fa6a3efc279070b4",
+  "storageBucket": "bringing-together-family-a72d.firebasestorage.app",
+  "apiKey": "AIzaSyDj4ZzAVWdcpGxRY7ye431S3R6avcE_2xk",
+  "authDomain": "bringing-together-family-a72d.firebaseapp.com",
+  "messagingSenderId": "556076915037"
 };
 
 const app = initializeApp(firebaseConfig);

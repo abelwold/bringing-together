@@ -1,9 +1,10 @@
+import { records } from "../private";
 // src/components/TravelStats.jsx
 
 import React, { useState, useEffect } from 'react';
 import { WorldMap } from 'react-svg-worldmap';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, PieChart, Pie, Cell, Legend } from 'recharts';
-import { getFirestore, collection, query, where, getDocs } from 'firebase/firestore';
+import { getFirestore, query, where, getDocs } from 'firebase/firestore';
 
 const COLORS = ['#007bff', '#e83e8c', '#fd7e14', '#20c997', '#6f42c1', '#ffc107'];
 
@@ -15,7 +16,7 @@ function TravelStats({ selectedPerson }) {
     const fetchTravelData = async () => {
       try {
         const db = getFirestore();
-        const q = query(collection(db, 'travels'), where('traveler', '==', selectedPerson));
+        const q = query(records("travels"), where('traveler', '==', selectedPerson));
         const snapshot = await getDocs(q);
 
         const formatted = snapshot.docs.map(doc => {

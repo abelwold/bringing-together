@@ -1,3 +1,5 @@
+import {uploadsEnabled} from "../uploads";
+import { records, memberId } from "../private";
 import React, { useState, useEffect } from 'react';
 import {
   getFirestore,
@@ -75,7 +77,7 @@ const handleSubmit = async (e) => {
     }
 
     if (file) {
-      const fileRef = ref(storage, `financeReceipts/${Date.now()}-${file.name}`);
+      const fileRef = ref(storage, `private/${memberId()}/financeReceipts/${Date.now()}-${file.name}`);
       await uploadBytes(fileRef, file);
       const url = await getDownloadURL(fileRef);
       newEntry.attachmentUrl = url;
@@ -141,7 +143,7 @@ const handleSubmit = async (e) => {
 
   useEffect(() => {
     const fetchRecurring = async () => {
-      const snapshot = await getDocs(collection(db, 'incomeExpenses'));
+      const snapshot = await getDocs(records("incomeExpenses"));
       const entries = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       const futureReminders = [];
 
@@ -320,12 +322,12 @@ const handleSubmit = async (e) => {
 
         <div className="col-md-12">
           <label className="form-label">Attach File (optional)</label>
-          <input
+          {uploadsEnabled ? <input
             type="file"
             className="form-control"
             accept="image/*,application/pdf"
             onChange={(e) => setFile(e.target.files[0])}
-          />
+          /> : <small>Attachments are awaiting file storage setup.</small>}
         </div>
 
         <div className="col-12 text-end">

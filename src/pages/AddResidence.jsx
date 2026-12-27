@@ -1,3 +1,4 @@
+import { memberId } from "../private";
 import React, { useState } from "react";
 import {
   getFirestore,
@@ -70,6 +71,7 @@ const removeActivity = (index) => {
     e.preventDefault();
     try {
       await addDoc(collection(db, "residences"), {
+        ownerId: memberId(),
         ...form,
         createdAt: Timestamp.now()
       });

@@ -1,7 +1,8 @@
+import { records } from "../private";
 import { useState } from 'react';
 import React from 'react';
 import { useEffect } from 'react';
-import { getFirestore, collection, getDocs } from 'firebase/firestore';
+import { getFirestore, getDocs } from 'firebase/firestore';
 import { app } from '../firebase'; 
 import { doc, updateDoc } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
@@ -24,7 +25,7 @@ const user = getAuth().currentUser;
   const [editData, setEditData] = useState(null);
   const db = getFirestore(app);
 
-  
+
 
   const filteredPictures =
     filter === 'All'
@@ -63,7 +64,7 @@ useEffect(() => {
   const fetchPictures = async () => {
     try {
       const db = getFirestore(app);
-      const snapshot = await getDocs(collection(db, 'pictures'));
+      const snapshot = await getDocs(records("pictures"));
       const pictureList = snapshot.docs.map(doc => ({
         id: doc.id,
         ...doc.data()

@@ -1,3 +1,5 @@
+import {uploadsEnabled} from "../uploads";
+import { memberId } from "../private";
 import { useState } from 'react';
 import React from 'react';
 import { getFirestore, collection, addDoc, Timestamp } from 'firebase/firestore';
@@ -38,7 +40,7 @@ const auth = getAuth(app);
   }
 
   try {
-    const fileRef = ref(storage, `documents/${Date.now()}-${formData.file.name}`);
+    const fileRef = ref(storage, `private/${memberId()}/documents/${Date.now()}-${formData.file.name}`);
     await uploadBytes(fileRef, formData.file);
     const fileUrl = await getDownloadURL(fileRef);
 
@@ -55,7 +57,7 @@ const auth = getAuth(app);
       fileUrl,
       fileName: formData.file.name,
       uploadedAt: Timestamp.now(),
-      uploadedByUid: auth.currentUser?.uid || 'anonymous',
+      uploadedByUid: memberId(),
     };
 
     await addDoc(collection(db, 'documents'), docData);
@@ -79,6 +81,7 @@ const auth = getAuth(app);
   }
 };
 
+  if (!uploadsEnabled) return <section className="container py-5"><h2>File uploads are unavailable</h2><p>Family file storage is awaiting setup.</p><a href="/">Back to dashboard</a></section>;
   return (
  <div className="page-body">
 

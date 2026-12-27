@@ -1,42 +1,43 @@
-import React, { useState, useContext, useEffect } from "react";
+import React, { lazy, Suspense, useState, useContext, useEffect } from "react";
 import { Routes, Route, useNavigate } from "react-router-dom";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { AuthContext } from "./context/AuthContext";
 
 import Login from "./pages/Login";
-import SignUp from "./pages/SignUp";
-import ForgotPassword from "./pages/ForgotPassword";
 import PrivateRoute from "./components/PrivateRoute";
 
-import Dashboard from "./pages/Dashboard";
-import AddPicture from "./pages/AddPicture";
-import ManagePictures from "./pages/ManagePictures";
-import AddTravel from "./pages/AddTravel";
-import ManageTravel from "./pages/ManageTravel";
-import AddDocument from "./pages/AddDocument";
-import ManageDocument from "./pages/ManageDocuments";
-import ChangePassword from "./pages/ChangePassword";
-import DeleteAccount from "./pages/DeleteAccount";
-import EditProfile from "./pages/EditProfile";
 import UserHeader from "./components/UserHeader";
-import ImportFatherTravel from "./pages/ImportFatherTravel";
-import CleanupFatherTravels from "./pages/CleanupFatherTravels";
-import ImportFamilyTravels from "./pages/ImportFamilyTravels";
-import AddWealthItem from "./pages/AddWealthItem";
-import WealthTimeline from "./pages/WealthTimeline";
-import AddIncomeExpense from "./pages/AddIncomeExpense";
-import ViewFinance from "./pages/ViewFinance";
-import AddResidence from "./pages/AddResidence";
-import ResidenceProgress from "./pages/ResidenceProgress";
-import ResidenceJourney from "./pages/ResidenceJourney";
 
 import Sidebar from "./components/Sidebar";
 import "./styles/sidebar.css";
 import "./App.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer } from "react-toastify";
+
+const SignUp = lazy(() => import("./pages/SignUp"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
+const MemberPages = lazy(() => import("./pages/MemberPages"));
+const Home = lazy(() => import("./pages/Home"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const AddPicture = lazy(() => import("./pages/AddPicture"));
+const ManagePictures = lazy(() => import("./pages/ManagePictures"));
+const AddTravel = lazy(() => import("./pages/AddTravel"));
+const ManageTravel = lazy(() => import("./pages/ManageTravel"));
+const AddDocument = lazy(() => import("./pages/AddDocument"));
+const ManageDocument = lazy(() => import("./pages/ManageDocuments"));
+const ChangePassword = lazy(() => import("./pages/ChangePassword"));
+const DeleteAccount = lazy(() => import("./pages/DeleteAccount"));
+const EditProfile = lazy(() => import("./pages/EditProfile"));
+const AddWealthItem = lazy(() => import("./pages/AddWealthItem"));
+const WealthTimeline = lazy(() => import("./pages/WealthTimeline"));
+const AddIncomeExpense = lazy(() => import("./pages/AddIncomeExpense"));
+const ViewFinance = lazy(() => import("./pages/ViewFinance"));
+const AddResidence = lazy(() => import("./pages/AddResidence"));
+const ResidenceProgress = lazy(() => import("./pages/ResidenceProgress"));
+const ResidenceJourney = lazy(() => import("./pages/ResidenceJourney"));
 
 function App() {
   const { user, setUser } = useContext(AuthContext);
@@ -67,7 +68,10 @@ function App() {
 
   return (
     <div className="d-flex" style={{ minHeight: "100vh", overflowX: "hidden" }}>
+      <Suspense fallback={<div role="status" className="p-4">Loading…</div>}>
       <Routes>
+        <Route path="/" element={user ? <Home key={user.uid} onLogout={handleLogout}/> : <Login />} />
+        {["/space","/tree"].map(path => <Route key={path} path={path} element={<PrivateRoute><MemberPages key={user?.uid} tree={path==="/tree"} onLogout={handleLogout}/></PrivateRoute>} />)}
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<SignUp />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -76,7 +80,7 @@ function App() {
   path="*"
   element={
     user ? (
-      <div className="app-shell">
+      <div className="app-shell" key={user.uid}>
         <Sidebar
           open={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
@@ -97,8 +101,9 @@ function App() {
           </div>
 
           <div className="p-3">
+            <Suspense fallback={<div role="status">Loading…</div>}>
             <Routes>
-              <Route path="/" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
+              <Route path="/explore" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
               <Route path="/travel/add" element={<PrivateRoute><AddTravel /></PrivateRoute>} />
               <Route path="/travel/manage" element={<PrivateRoute><ManageTravel /></PrivateRoute>} />
               <Route path="/pictures/add" element={<PrivateRoute><AddPicture /></PrivateRoute>} />
@@ -108,9 +113,6 @@ function App() {
               <Route path="/account/password" element={<PrivateRoute><ChangePassword /></PrivateRoute>} />
               <Route path="/account/delete" element={<PrivateRoute><DeleteAccount /></PrivateRoute>} />
               <Route path="/account/edit" element={<PrivateRoute><EditProfile /></PrivateRoute>} />
-              <Route path="/import-father" element={<PrivateRoute><ImportFatherTravel /></PrivateRoute>} />
-              <Route path="/import-family" element={<PrivateRoute><ImportFamilyTravels /></PrivateRoute>} />
-              <Route path="/cleanup-father" element={<PrivateRoute><CleanupFatherTravels /></PrivateRoute>} />
               <Route path="/wealth/add" element={<PrivateRoute><AddWealthItem /></PrivateRoute>} />
               <Route path="/wealth/timeline" element={<PrivateRoute><WealthTimeline /></PrivateRoute>} />
               <Route path="/finance/add" element={<PrivateRoute><AddIncomeExpense /></PrivateRoute>} />
@@ -119,6 +121,7 @@ function App() {
               <Route path="/residence-progress" element={<ResidenceProgress />} />
               <Route path="/residence-journey" element={<ResidenceJourney />} />
             </Routes>
+            </Suspense>
           </div>
           </div>
         </main>
@@ -131,6 +134,7 @@ function App() {
 
       </Routes>
 
+      </Suspense>
       <ToastContainer position="top-right" autoClose={3000} />
     </div>
   );

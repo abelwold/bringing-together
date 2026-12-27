@@ -1,3 +1,4 @@
+import {uploadsEnabled} from "../uploads";
 import React, { useState } from "react";
 import { getAuth, updateProfile } from "firebase/auth";
 import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
@@ -62,6 +63,7 @@ finally {
     }
   };
 
+  if (!uploadsEnabled) return <section className="container py-5"><h2>File uploads are unavailable</h2><p>Family file storage is awaiting setup.</p><a href="/">Back to dashboard</a></section>;
   return (
     <div className="container" style={{ maxWidth: 520 }}>
       <h3 className="mb-2">Change Profile Picture</h3>

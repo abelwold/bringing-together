@@ -36,7 +36,7 @@ function UserHeader() {
       ) : userData ? (
         <div className="d-flex align-items-center gap-2">
           <img
-            src={userData.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(userData.name)}&background=random`}
+            src={userData.photoURL || "/images/bringing_together_logo_transparent.png"}
             alt="Profile"
             className="rounded-circle"
             style={{ width: '40px', height: '40px', objectFit: 'cover' }}

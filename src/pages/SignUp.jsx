@@ -4,21 +4,20 @@ import {
   createUserWithEmailAndPassword,
   updateProfile,
   sendEmailVerification,
+  getAdditionalUserInfo,
   signInWithPopup,
   GoogleAuthProvider,
-  FacebookAuthProvider,
 } from "firebase/auth";
 import { getFirestore, doc, setDoc } from "firebase/firestore";
 import { useNavigate, Link } from "react-router-dom";
 import { app } from "../firebase";
-import { FaGoogle, FaFacebookF } from "react-icons/fa";
+import { FaGoogle } from "react-icons/fa";
 
 function SignUp() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-  const [role, setRole] = useState("user");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState(null);
@@ -31,7 +30,7 @@ function SignUp() {
     e.preventDefault();
     setMessage(null);
 
-    if (!name || !email || !password || !confirm) {
+    if (!name.trim() || !email || !password || !confirm) {
       setMessage({ type: "danger", text: "Please fill in all fields" });
       return;
     }
@@ -49,25 +48,26 @@ function SignUp() {
     try {
       setLoading(true);
 
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const userCredential = await createUserWithEmailAndPassword(auth, email.trim(), password);
       const user = userCredential.user;
 
       await updateProfile(user, { displayName: name });
-      await sendEmailVerification(user);
+
 
       await setDoc(doc(db, "users", user.uid), {
         name,
-        email,
-        role,
+        email: user.email,
+        role: "user",
         createdAt: new Date(),
       });
 
+      await sendEmailVerification(user);
       setMessage({
         type: "success",
         text: "Account created. Verification email sent.",
       });
 
-      setTimeout(() => navigate("/login"), 2500);
+      setTimeout(() => navigate("/"), 2500);
     } catch (err) {
       const friendly =
         {
@@ -88,10 +88,10 @@ function SignUp() {
       const result = await signInWithPopup(auth, provider);
       const user = result.user;
 
-      await setDoc(
+      if (getAdditionalUserInfo(result)?.isNewUser) await setDoc(
         doc(db, "users", user.uid),
         {
-          name: user.displayName,
+          name: user.displayName || "Member",
           email: user.email,
           role: "user",
           createdAt: new Date(),
@@ -159,17 +159,7 @@ function SignUp() {
               />
             </div>
 
-            <div className="mb-3">
-              <label className="form-label small text-muted">Role</label>
-              <select
-                className="form-select form-select-lg"
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-              >
-                <option value="user">Family member</option>
-                <option value="admin">Admin</option>
-              </select>
-            </div>
+
 
             <div className="mb-3">
               <label className="form-label small text-muted">Password</label>
@@ -214,7 +204,7 @@ function SignUp() {
             </button>
           </form>
 
-          <div className="text-center my-3 text-muted small">or sign up with</div>
+          <div className="text-center my-3 text-muted small">or continue with</div>
 
           <div className="d-flex gap-2 mb-3">
             <button
@@ -224,12 +214,7 @@ function SignUp() {
               <FaGoogle /> Google
             </button>
 
-            <button
-              className="btn btn-outline-primary w-100 d-flex align-items-center justify-content-center gap-2"
-              onClick={() => handleSocialSignup(new FacebookAuthProvider())}
-            >
-              <FaFacebookF /> Facebook
-            </button>
+
           </div>
 
           <div className="text-center small text-muted">

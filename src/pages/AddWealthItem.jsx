@@ -1,3 +1,5 @@
+import {uploadsEnabled} from "../uploads";
+import { memberId } from "../private";
 // /pages/AddWealthItem.jsx
 import React, { useState } from 'react';
 import { getFirestore, collection, addDoc, Timestamp } from 'firebase/firestore';
@@ -38,12 +40,13 @@ const AddWealthItem = () => {
     try {
       let uploadedUrl = '';
       if (file) {
-        const fileRef = ref(storage, `documents/${uuidv4()}-${file.name}`);
+        const fileRef = ref(storage, `private/${memberId()}/documents/${uuidv4()}-${file.name}`);
         await uploadBytes(fileRef, file);
         uploadedUrl = await getDownloadURL(fileRef);
       }
 
       await addDoc(collection(db, 'familyAssets'), {
+        ownerId: memberId(),
         ...formData,
         value: parseFloat(formData.value),
         documentUrl: uploadedUrl,
@@ -146,7 +149,7 @@ const AddWealthItem = () => {
           </div>
           <div className="mb-3 col-12">
             <label className="form-label">Upload Document (PDF/Image)</label>
-            <input type="file" onChange={handleFileChange} className="form-control" accept=".pdf,image/*" />
+            {uploadsEnabled ? <input type="file" onChange={handleFileChange} className="form-control" accept=".pdf,image/*" /> : <small>Attachments are awaiting file storage setup.</small>}
           </div>
         </div>
         <button type="submit" className="btn btn-primary w-100" disabled={loading}>

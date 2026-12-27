@@ -1,0 +1,93 @@
+import {Bytes} from 'firebase/firestore';
+import {initializeTestEnvironment,assertFails,assertSucceeds} from "@firebase/rules-unit-testing";
+import {readFileSync} from "node:fs";
+const ownerFields={travels:"createdBy",pictures:"uploaderId",documents:"uploadedByUid",incomeExpenses:"userId",residences:"ownerId",familyAssets:"ownerId"};
+const env=await initializeTestEnvironment({projectId:"demo-bringing",firestore:{rules:readFileSync("firestore.rules","utf8")},storage:{rules:readFileSync("storage.rules","utf8")}});
+const a=env.authenticatedContext("alice",{email:"alice@example.org"}),b=env.authenticatedContext("bob"),guest=env.unauthenticatedContext();
+const alice=a.firestore(), bob=b.firestore(), anon=guest.firestore();
+try {
+const samples={travels:{destination:"Italy",date:"2026-01-01"},pictures:{title:"Photo",url:"x"},documents:{title:"Doc",fileUrl:"x"},incomeExpenses:{amount:4,currency:"PLN",date:"2026-01-01",type:"income"},residences:{location:"Home",members:[]},familyAssets:{value:1,currency:"EUR"}};
+for(const [name,field] of Object.entries(ownerFields)){
+ const path=name+"/entry", data={...samples[name],[field]:"alice"};
+ await assertFails(bob.doc(path).set(data));
+ await assertSucceeds(alice.doc(path).set(data));
+ await assertSucceeds(alice.collection(name).where(field,"==","alice").get());
+ await assertFails(alice.collection(name).get());
+ await assertFails(anon.doc(path).get());
+ await assertFails(bob.doc(path).update({[field]:"bob"}));
+ await assertFails(bob.doc(path).get());
+ await assertFails(bob.doc(path).delete());
+ await assertFails(alice.doc(path).update({[field]:"bob"}));
+ await assertSucceeds(alice.doc(path).update(samples[name]));
+}
+await assertSucceeds(alice.doc("travels/entry").update({visits:2}));
+const user=alice.doc("users/alice");
+await assertSucceeds(user.set({name:"Alice",email:"alice@example.org",createdAt:new Date(),role:"user"}));
+await assertFails(user.update({role:"admin"}));
+await assertFails(bob.doc("users/alice").get());
+const tree=alice.doc("trees/alice"), other=bob.doc("trees/alice");
+await assertSucceeds(tree.set({people:[{name:"Alice"}],viewers:[],revision:1}));
+await assertFails(other.get());
+await assertSucceeds(tree.update({viewers:["bob"],events:[{title:"Our story",date:"2026-01-01",id:"a",story:"Hello"}],revision:2}));
+await assertSucceeds(other.get());
+const pathToCapsule="trees/alice/capsules/test";
+const part=pathToCapsule+"/parts/0";
+const unlockAt=new Date(Date.now()+86400000);
+const envelope={title:"Birthday",type:"Letter",people:["self"],occasion:"Birthday",unlockAt,parts:1,mime:"text/plain"};
+const chunk={payload:Bytes.fromUint8Array(new Uint8Array([65])),unlockAt};
+const batch=alice.batch();
+batch.set(alice.doc(pathToCapsule),envelope);
+batch.set(alice.doc(part),chunk);
+await assertSucceeds(batch.commit());
+await assertSucceeds(bob.collection("trees/alice/capsules").get());
+await assertFails(anon.doc(pathToCapsule).get());
+await assertFails(bob.doc(part).get());
+await assertFails(alice.doc(part).get());
+await assertFails(bob.collection(pathToCapsule+"/parts").get());
+await assertFails(alice.doc(pathToCapsule).update({unlockAt:new Date(0)}));
+await assertFails(alice.doc(part).update({unlockAt:new Date(0)}));
+await assertFails(bob.doc(pathToCapsule).delete());
+await assertFails(alice.doc(pathToCapsule+"2").set({...envelope,unlockAt:new Date(0)}));
+await env.withSecurityRulesDisabled(async context=>{
+ const db=context.firestore();
+ await db.doc(pathToCapsule).update({unlockAt:new Date(0)});
+ await db.doc(part).update({unlockAt:new Date(0)});
+});
+await assertSucceeds(bob.doc(part).get());
+await assertSucceeds(alice.doc(part).get());
+await assertFails(anon.doc(part).get());
+const meta="trees/alice/memories/first", media="vault/alice/first";
+const original=a.storage().ref(media), viewer=b.storage().ref(media);
+await assertSucceeds(alice.doc(meta).set({title:"Lake",kind:"Photo",description:"",date:"2026-03-01",mime:"image/jpeg",people:["self"],cover:""}));
+await assertSucceeds(original.putString("test","raw",{contentType:"image/jpeg"}));
+await assertSucceeds(bob.collection("trees/alice/memories").get());
+await assertFails(anon.doc(meta).get());
+await assertFails(bob.doc(meta).update({title:"Edited"}));
+await assertFails(bob.doc(meta).delete());
+await assertFails(guest.storage().ref(media).getMetadata());
+await assertFails(viewer.delete());
+await assertFails(b.storage().ref("vault/alice/new").putString("test","raw",{contentType:"image/jpeg"}));
+await assertFails(a.storage().ref("vault/alice/unsafe").putString("html","raw",{contentType:"text/html"}));
+await assertSucceeds(viewer.getMetadata());
+await assertSucceeds(bob.collection("trees").where("viewers","array-contains","bob").get());
+await assertFails(other.update({revision:3,people:[{}]}));
+await assertFails(other.update({revision:3,events:[]}));
+await assertFails(bob.doc("documents/entry").get());
+await assertSucceeds(tree.update({viewers:[],revision:3}));
+await assertFails(other.get());
+await assertFails(bob.doc(meta).get());
+await assertFails(bob.doc(part).get());
+await assertSucceeds(alice.doc(part).delete());
+await assertSucceeds(alice.doc(pathToCapsule).delete());
+await assertFails(viewer.getMetadata());
+await assertSucceeds(original.delete());
+const path="private/alice/documents/file.pdf";
+await assertSucceeds(a.storage().ref(path).putString("sample"));
+await assertFails(b.storage().ref(path).getMetadata());
+await assertFails(b.storage().ref(path).putString("other"));
+await assertFails(guest.storage().ref(path).getMetadata());
+console.log("Account, tree, record and file tests passed.");
+} finally {await env.cleanup();}
+
+
+

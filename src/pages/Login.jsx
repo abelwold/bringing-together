@@ -1,13 +1,14 @@
 import React, { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import { browserLocalPersistence, browserSessionPersistence, setPersistence, signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
+  const [remember, setRemember] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -16,15 +17,22 @@ function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
     setErrorMsg("");
 
     try {
       setLoading(true);
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
+      const userCredential = await signInWithEmailAndPassword(auth, email.trim(), password);
       setUser(userCredential.user);
       navigate("/");
     } catch (error) {
-      setErrorMsg(error?.message || "Login failed. Please try again.");
+      const messages = {
+        "auth/network-request-failed": "Check your internet connection and try again.",
+        "auth/too-many-requests": "Too many attempts. Please wait a few minutes before trying again.",
+        "auth/invalid-credential": "Check your email and password or reset your password below.",
+      };
+      setErrorMsg(messages[error.code] || "We couldn't sign you in. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -35,14 +43,10 @@ function Login() {
       <div className="login-left d-none d-lg-flex">
         <div className="login-left-inner">
           <div className="login-badge">Bringing Together</div>
-          <h1 className="login-hero-title">Family dashboard, organized.</h1>
+          <h1 className="login-hero-title">Your family, in one place.</h1>
           <p className="login-hero-sub">
-            Travel history, pictures, documents, income tracking, residence timeline.
-            All in one place.
+            Revisit past trips, browse family photos and keep important documents close at hand.
           </p>
-          <div className="login-hero-foot text-muted small">
-            Secure login powered by Firebase
-          </div>
         </div>
       </div>
 
@@ -51,24 +55,24 @@ function Login() {
           <div className="text-center mb-3">
             <img
               src="/images/bringing_together_logo_transparent.png"
-              alt="Logo"
+              alt="Bringing Together"
               className="login-logo"
             />
-            <div className="fw-semibold fs-4 mb-1">Welcome back</div>
+            <h2 className="fw-semibold fs-4 mb-1">Welcome back</h2>
             <div className="text-muted small">Sign in to continue</div>
           </div>
 
           {errorMsg ? (
-            <div className="alert alert-danger py-2 small mb-3">
+            <div role="alert" className="alert alert-danger py-2 small mb-3">
               {errorMsg}
             </div>
           ) : null}
 
           <form onSubmit={handleSubmit}>
             <div className="mb-3">
-              <label className="form-label small text-muted">Email</label>
+              <label htmlFor="email" className="form-label small text-muted">Email</label>
               <input
-                type="email"
+                id="email" type="email"
                 className="form-control form-control-lg"
                 placeholder="you@example.com"
                 value={email}
@@ -79,10 +83,10 @@ function Login() {
             </div>
 
             <div className="mb-2">
-              <label className="form-label small text-muted">Password</label>
+              <label htmlFor="password" className="form-label small text-muted">Password</label>
               <div className="input-group input-group-lg">
                 <input
-                  type={showPass ? "text" : "password"}
+                  id="password" type={showPass ? "text" : "password"}
                   className="form-control"
                   placeholder="Your password"
                   value={password}
@@ -92,6 +96,7 @@ function Login() {
                 />
                 <button
                   type="button"
+                  aria-label={showPass ? "Hide password" : "Show password"}
                   className="btn btn-outline-secondary"
                   onClick={() => setShowPass(!showPass)}
                 >
@@ -100,9 +105,9 @@ function Login() {
               </div>
             </div>
 
-            <div className="d-flex justify-content-between align-items-center mb-3 mt-2">
+            <div className="d-flex justify-content-between flex-wrap gap-2 align-items-center mb-3 mt-2">
               <div className="form-check">
-                <input className="form-check-input" type="checkbox" id="remember" />
+                <input className="form-check-input" type="checkbox" id="remember" checked={remember} disabled={loading} onChange={(e) => setRemember(e.target.checked)} />
                 <label className="form-check-label small" htmlFor="remember">
                   Remember me
                 </label>
@@ -121,18 +126,10 @@ function Login() {
               {loading ? "Signing in..." : "Sign in"}
             </button>
 
-            <div className="text-center my-3 text-muted small">
-              New here
-            </div>
-
-            <Link to="/signup" className="btn btn-outline-dark btn-lg w-100">
-              Create account
-            </Link>
+            <p className="text-center mt-4 mb-0">
+              New here? <Link to="/signup">Create an account</Link>
+            </p>
           </form>
-
-          <div className="text-center text-muted small mt-3">
-            By continuing, you agree to basic account security rules.
-          </div>
         </div>
       </div>
     </div>

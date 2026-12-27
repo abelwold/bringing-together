@@ -1,5 +1,7 @@
+import {uploadsEnabled} from "../uploads";
+import { records, memberId } from "../private";
 import React, { useEffect, useMemo, useState } from "react";
-import { getFirestore, collection, getDocs, doc, deleteDoc, updateDoc } from "firebase/firestore";
+import { getFirestore, getDocs, doc, deleteDoc, updateDoc } from "firebase/firestore";
 import { app } from "../firebase";
 import { BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import { Link } from "react-router-dom";
@@ -43,7 +45,7 @@ const ViewFinance = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const snapshot = await getDocs(collection(db, "incomeExpenses"));
+      const snapshot = await getDocs(records("incomeExpenses"));
       const data = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
 
       setEntries(data);
@@ -204,7 +206,7 @@ const ViewFinance = () => {
       const { id, ...updateData } = editEntry;
 
       if (fileInput) {
-        const sRef = storageRef(storage, `financeReceipts/${Date.now()}-${fileInput.name}`);
+        const sRef = storageRef(storage, `private/${memberId()}/financeReceipts/${Date.now()}-${fileInput.name}`);
         await uploadBytes(sRef, fileInput);
         const url = await getDownloadURL(sRef);
         updateData.attachmentUrl = url;
@@ -556,12 +558,12 @@ const ViewFinance = () => {
 
               <div className="mb-2">
                 <label className="form-label">Replace File (optional)</label>
-                <input
+                {uploadsEnabled ? <input
                   type="file"
                   className="form-control"
                   accept="image/*,application/pdf"
                   onChange={(e) => setFileInput(e.target.files?.[0] || null)}
-                />
+                /> : <small>Attachments are awaiting file storage setup.</small>}
               </div>
             </form>
           )}

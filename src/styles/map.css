@@ -1,0 +1,100 @@
+.family-atlas {display:grid;grid-template-columns:100%;gap:18px}
+.atlas-heading,.map-tools,.map-layers,.atlas-key,.atlas-key span,.place-actions,.map-members,.place-sub {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.atlas-heading {justify-content:space-between}
+.atlas-heading h2 {font:36px Georgia;letter-spacing:-1.3px;margin:0}
+.atlas-heading p {margin:5px 0 0}
+.bt .map-panel {padding:0;overflow:hidden}
+.map-tools {padding:13px 18px}
+.map-tools select,.map-editor select {padding:9px 12px;border:1px solid #dfe6de;border-radius:10px;background:white;color:#214b40;font-size:13px;max-width:100%}
+.map-layers {gap:4px;margin-right:auto}
+.map-layers button {color:#465f56;font-size:13px;gap:6px;border-radius:22px;padding:9px 12px;font-weight:500}
+.map-layers button[aria-pressed=true] {color:#fff;background:#174f42}
+.map-layers button:hover {box-shadow:inset 0 0 0 1px #abc5b7}
+.map-layers svg,.map-tools svg {width:16px;height:16px}
+.atlas {background:linear-gradient(180deg,#c8e3e3,#dfefed 60%,#cde4e4);position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1000/480}
+.atlas-svg {width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}
+.atlas-svg:active {cursor:grabbing}
+.pin-Home {--pin:#19705b}
+.pin-Trip {--pin:#376b9c}
+.pin-Memory {--pin:#875188}
+.pin-Move {--pin:#be5b23}
+.bt .atlas-pin {border-radius:50%;border:2px solid white;box-shadow:0 2px 6px #143d3740;background:var(--pin);color:white;position:absolute;transform:translate(-50%,-50%);width:29px;height:29px;justify-content:center;z-index:1}
+.bt .atlas-pin svg {width:15px;height:15px;stroke-width:2}
+.bt .pin-active {z-index:2;box-shadow:0 0 0 6px #ffffff90,0 3px 14px #18443570;width:33px;height:33px}
+.atlas-pin span,.atlas-hover,.atlas-find {font-size:12px;color:#153e34;font-weight:600;white-space:nowrap;position:absolute;box-shadow:0 2px 8px #1037321a;background:white;border-radius:8px;padding:5px 9px}
+.atlas-pin span {display:none;bottom:calc(100% + 10px);pointer-events:none}
+.bt .atlas-pin:hover,.bt .atlas-pin:focus {z-index:4}
+.atlas-pin sup {position:absolute;background:#153e34;border-radius:10px;padding:4px;line-height:1;right:-10px;top:-7px;font-size:10px}
+.atlas-pin:hover span,.atlas-pin:focus span,.pin-active span {display:block}
+.atlas-controls {position:absolute;right:15px;top:15px;display:grid;border-radius:11px;background:white;box-shadow:0 3px 15px #174f4220;z-index:5}
+.atlas-controls button {padding:10px}
+.atlas-controls button+button {border-top:1px solid #e6ede7}
+.atlas-controls button:hover {background:#f1f8f3}
+.atlas-hover {top:14px;left:14px;pointer-events:none}
+.bt .atlas-find {background:#fff;bottom:13px;right:14px;padding:8px 11px;font-size:12px;font-weight:600;z-index:3}
+.atlas-key {padding:13px 19px;font-size:12px;gap:20px;color:#506960}
+.atlas-key span {gap:6px}
+.atlas-key span:not(:last-child):before {content:"";width:9px;height:9px;background:var(--pin);border-radius:50%}
+.atlas-key span:last-child {margin-left:auto;font-size:11px}
+.atlas-key a {display:inline;text-decoration:underline}
+.atlas-bottom {display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.55fr);gap:18px}
+.atlas-list>div {max-height:252px;overflow:auto}
+.atlas-list button {padding:10px;width:100%;text-align:left;color:#597169;border-radius:12px;font-size:12px}
+.atlas-list button[aria-pressed=true],.atlas-list button:hover,.bt .mapped-focus {background:#edf5ee}
+.atlas-list button b {display:block;color:#193730;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.atlas-list button>svg {margin-left:auto;width:15px}
+.atlas-list button i {width:34px;height:34px;color:var(--pin);background:color-mix(in srgb,var(--pin) 12%,white);border-radius:11px}
+.atlas-list i svg {width:18px}
+.bt .place-detail {padding:0;overflow:hidden;display:flex}
+.place-photos {width:43%;flex:none;display:flex;overflow:auto;scroll-snap-type:x mandatory}
+.place-photos button {position:relative;background:#28594b;color:white;justify-content:center;min-width:100%;min-height:208px;scroll-snap-align:start}
+.place-photos img {position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+.place-photos span {position:absolute;bottom:0;left:0;right:0;text-align:left;background:linear-gradient(transparent,#0b201fcb);color:white;font-size:13px;padding:50px 18px 18px}
+.place-info {padding:24px;min-width:0;overflow-wrap:anywhere;flex:1}
+.place-info h2 {font:28px/1.12 Georgia;letter-spacing:-.7px;margin:14px 0}
+.place-sub {gap:5px;font-size:12px;font-weight:600;color:#397466}
+.place-sub svg {width:15px}
+.place-info p {line-height:1.55;white-space:pre-wrap}
+.map-members {gap:0}
+.map-members .portrait {width:37px;height:37px;border:2px solid white}
+.map-members button+button {margin-left:-6px}
+.place-actions {margin-top:18px;border-top:1px solid #e7eee8;padding-top:16px;font-size:13px;color:#1c604e;font-weight:600}
+.place-actions button {gap:6px}
+.place-actions button:first-child {margin-right:auto}
+.place-actions svg {width:16px}
+.map-editor select {width:100%;margin-top:6px}
+.map-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.map-picker p {margin:8px 0}
+.map-editor .vault-tags img {width:40px;height:31px;object-fit:cover;border-radius:10px}
+.map-options {max-height:135px;overflow:auto;background:#f4f7f3}
+.map-options button {padding:6px;text-align:left;font-size:13px;width:100%}
+.map-options button:hover {background:#e2eee6}
+.bt .map-chip {margin:0 16px 10px;font-size:13px}
+@media(max-width:980px){
+.atlas-bottom {grid-template-columns:100%}
+.bt .place-detail {grid-row:1}
+.map-tools select {max-width:46%}
+}
+@media(max-width:680px){
+.bt .tree-tabs {flex-wrap:nowrap;overflow-x:auto;gap:7px}
+.bt .tree-tabs button {white-space:nowrap;font-size:11px;padding:8px 0;letter-spacing:-.2px}
+.atlas-heading h2 {font-size:29px}
+.atlas-heading p {font-size:11px}
+.atlas-heading .solid {padding:9px;gap:4px;font-size:12px}
+.map-tools {padding:10px;gap:7px}
+.map-layers {width:100%;gap:0;justify-content:space-between}
+.map-layers button {font-size:11px;padding:8px 5px}
+.map-layers button svg {display:none}
+.map-tools select {padding:6px;font-size:12px}
+.atlas {aspect-ratio:1.18}
+.bt .atlas-pin {width:23px;height:23px}
+.bt .atlas-pin svg {width:12px;height:12px}
+.atlas-key {gap:8px;font-size:11px;padding:11px}
+.atlas-controls {top:6px;right:6px}
+.atlas-controls button {padding:6px}
+.bt .place-detail {display:block}
+.place-photos {width:100%}
+.place-info {padding:16px}
+.place-info h2 {font-size:24px}
+}
+.bt .atlas-svg {width:100%;height:100%}

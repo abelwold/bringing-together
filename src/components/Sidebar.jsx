@@ -68,6 +68,8 @@ export default function Sidebar({ open, onClose, onLogout }) {
       label: "Account",
       icon: "👤",
       items: [
+        { to: "/space", label: "Private space" },
+        { to: "/tree", label: "Family tree" },
         { to: "/account/edit", label: "Change profile" },
         { to: "/account/password", label: "Change password" },
         { to: "/account/delete", label: "Delete account" },

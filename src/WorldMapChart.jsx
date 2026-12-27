@@ -1,7 +1,8 @@
+import { records } from "./private";
 // Updated WorldMapChart.jsx to expand map to full card width and height
 import React, { useEffect, useState } from 'react';
 import { WorldMap } from 'react-svg-worldmap';
-import { getFirestore, collection, getDocs } from 'firebase/firestore';
+import { getFirestore, getDocs } from 'firebase/firestore';
 
 function WorldMapChart({ selectedPerson, chartType = 'map' }) {
   const [mapData, setMapData] = useState([]);
@@ -10,7 +11,7 @@ function WorldMapChart({ selectedPerson, chartType = 'map' }) {
     const fetchTravelCountries = async () => {
       try {
         const db = getFirestore();
-        const querySnapshot = await getDocs(collection(db, 'travels'));
+        const querySnapshot = await getDocs(records("travels"));
 
         const validTravelers = ['Father', 'Mother', 'Winta', 'Abel', 'Hiyab'];
 
@@ -151,7 +152,7 @@ function WorldMapChart({ selectedPerson, chartType = 'map' }) {
     <div className="card p-4" style={{ minHeight: '550px' }}>
 
       <h6 className="fw-bold">World Map - {selectedPerson}</h6>
-    
+
 <div className="card w-100" style={{ overflow: 'hidden' }}>
   <div
     style={{
@@ -181,7 +182,7 @@ function WorldMapChart({ selectedPerson, chartType = 'map' }) {
           width: '100%',
           borderRadius: '10px', boxShadow: '0 0 10px rgba(0,0,0,0.05)'
         }}
-      
+
       />
     </div>
   </div>
@@ -195,7 +196,7 @@ function WorldMapChart({ selectedPerson, chartType = 'map' }) {
         <strong>{selectedPerson}</strong> has made <strong>{totalVisits}</strong> total visits across{' '}
         {mapData.length} {mapData.length === 1 ? 'country' : 'countries'}.
       </p>
- 
+
     </div>
   );
 }
