@@ -1,15 +1,15 @@
 .bt {display:flex;width:100%;height:100vh;height:100dvh;background:#f6f7f3;color:#193730;font:14px/1.45 "Segoe UI",sans-serif}
-.bt a,.bt button,.bt header,.bt h2,.bt-brand,.bt-hero span {display:flex;align-items:center;gap:12px}
-.bt a,.bt button {color:inherit;text-decoration:none;font:inherit}
-.bt button {border:0;background:none;padding:0}
-.bt svg {width:19px;height:19px;stroke-width:1.75;flex:none}
+.bt a:where(:not(.bt-record *)),.bt button:where(:not(.bt-record *)),.bt header,.bt h2:where(:not(.bt-record *)),.bt-brand,.bt-hero span {display:flex;align-items:center;gap:12px}
+.bt a:where(:not(.bt-record *)),.bt button:where(:not(.bt-record *)) {color:inherit;text-decoration:none;font:inherit}
+.bt button:where(:not(.bt-record *)) {border:0;background:none;padding:0}
+.bt svg:where(:not(.bt-record *)) {width:19px;height:19px;stroke-width:1.75;flex:none}
 .bt aside {width:236px;flex:none;background:#fff;border-right:1px solid #e6e9e3;padding:0 18px;display:flex;flex-direction:column;overflow:auto}
-.bt i,.bt-avatar {display:grid;place-items:center;border-radius:14px;width:46px;height:46px;background:#deeee6;color:#206351;flex:none}
-.bt i svg {width:24px;height:24px}
+.bt i:where(:not(.bt-record *)),.bt-avatar {display:grid;place-items:center;border-radius:14px;width:46px;height:46px;background:#deeee6;color:#206351;flex:none}
+.bt i:where(:not(.bt-record *)) svg {width:24px;height:24px}
 .bt-brand {font:bold 19px Georgia;letter-spacing:-.7px;gap:8px;min-height:84px}
 .bt-brand i {background:#164f42;color:#fff;width:35px;height:35px;border-radius:50%}
-.bt nav {margin:20px 0 7px}
-.bt small {display:block;text-transform:uppercase;letter-spacing:1.6px;font-size:10px;font-weight:700;color:#74817b;margin:0 13px 10px}
+.bt nav:where(:not(.bt-record *)) {margin:20px 0 7px}
+.bt small:where(:not(.bt-record *)) {display:block;text-transform:uppercase;letter-spacing:1.6px;font-size:10px;font-weight:700;color:#74817b;margin:0 13px 10px}
 .bt aside a,.bt footer button,.bt-add a {padding:12px 13px;color:#51645e;font-weight:500;border-radius:10px}
 .bt aside a[aria-current] {background:#164f42;color:white}
 .bt aside a:hover,.bt-add a:hover,.bt footer button:hover {background:#e8f1ec}
@@ -23,7 +23,7 @@
 .bt .bt-menu {display:none}
 .bt .bt-shade {position:fixed;inset:0;background:#152b282b;z-index:3}
 .bt-body {width:92%;max-width:1280px;margin:26px auto;display:grid;grid-template-columns:100%;gap:20px}
-.bt section,.bt-stats a {background:white;border-radius:19px;padding:22px 25px;border:1px solid #e5e9e3;box-shadow:0 3px 8px #18352d03}
+.bt section:where(:not(.bt-record *)),.bt-stats a {background:white;border-radius:19px;padding:22px 25px;border:1px solid #e5e9e3;box-shadow:0 3px 8px #18352d03}
 .bt .bt-hero {background:#f8ecd5 url('/valley.svg') center/cover;border:none;padding:34px 4%;overflow-wrap:anywhere}
 .bt-hero span {gap:8px;font-size:13px;font-weight:500}
 .bt-hero h1 {font:clamp(34px,3.55vw,59px)/1.15 Georgia;letter-spacing:-1.6px;margin:12px 0 24px}
@@ -37,9 +37,9 @@
 .bt strong {display:block;font-size:27px;line-height:1.2;color:#193730;letter-spacing:-.8px;font-weight:600}
 .bt-stats a>svg,.bt-row>svg {margin-left:auto;color:#879790;width:16px}
 .bt-pair {grid-template-columns:1.22fr 1fr}
-.bt h2 {font-size:19px;font-weight:600;letter-spacing:-.45px;margin:0 0 12px;justify-content:space-between}
-.bt h2 a,.bt h2 button,.bt .bt-more {font:600 13px "Segoe UI",sans-serif;letter-spacing:0;color:#236652;gap:6px}
-.bt h2 a svg,.bt-more svg {width:16px}
+.bt h2:where(:not(.bt-record *)) {font-size:19px;font-weight:600;letter-spacing:-.45px;margin:0 0 12px;justify-content:space-between}
+.bt h2:where(:not(.bt-record *)) a,.bt h2:where(:not(.bt-record *)) button,.bt .bt-more {font:600 13px "Segoe UI",sans-serif;letter-spacing:0;color:#236652;gap:6px}
+.bt h2:where(:not(.bt-record *)) a svg,.bt-more svg {width:16px}
 .bt .bt-row {padding:10px 0;gap:15px;color:#65756e;font-size:13px}
 .bt-row+.bt-row {border-top:1px solid #edf0ec}
 .bt-row:last-child {padding-bottom:0}
@@ -59,7 +59,7 @@
 .bt-gallery a {position:relative;border-radius:13px;overflow:hidden;background:#264c43}
 .bt-gallery img {width:100%;height:165px;object-fit:cover}
 .bt-gallery b {position:absolute;bottom:0;padding:40px 15px 14px;background:linear-gradient(transparent,#0b241fee);color:white;width:100%;font-weight:500}
-.bt a:hover {filter:brightness(.94)}
+.bt a:where(:not(.bt-record *)):hover {filter:brightness(.94)}
 @media(max-width:1100px){
 .bt aside {display:none}
 .bt aside.shown {display:flex;position:fixed;inset:0 auto 0 0;z-index:6}
@@ -75,18 +75,18 @@
 .bt .bt-avatar {width:34px;height:34px;font-size:12px}
 .bt-add button {font-size:12px;padding:9px 11px}
 .bt-body {margin:15px auto;gap:14px}
-.bt section {padding:18px}
+.bt section:where(:not(.bt-record *)) {padding:18px}
 .bt .bt-hero {padding:21px 17px 72px;background-size: auto 74%;background-position:74% bottom;background-repeat:no-repeat;background-image:linear-gradient(#f8ecd5,transparent 58%),url('/valley.svg')}
 .bt-hero h1 {font-size:clamp(23px,7.3vw,34px);margin:8px 0 14px;letter-spacing:-1px}
 .bt-hero span {font-size:12px}
 .bt-hero a {font-size:12px;padding:9px 11px}
 .bt-stats a {padding:12px;gap:9px;font-size:12px;border-radius:15px}
 .bt-stats a>svg {display:none}
-.bt i {width:36px;height:36px;border-radius:11px}
-.bt i svg {width:20px}
+.bt i:where(:not(.bt-record *)) {width:36px;height:36px;border-radius:11px}
+.bt i:where(:not(.bt-record *)) svg {width:20px}
 .bt-stats strong {font-size:21px}
 .bt-gallery {grid-template-columns:100%}
-.bt h2 {font-size:18px}
+.bt h2:where(:not(.bt-record *)) {font-size:18px}
 .bt-row b {font-size:14px}
 }
 
@@ -104,3 +104,20 @@
 .bt .bt-covers b {font-size:12px;padding:32px 9px 10px}
 .bt .bt-row {gap:9px}
 }
+
+.bt header>b {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt header .bt-add {flex:none}
+.bt .record-links {display:flex;flex-wrap:wrap;gap:8px}
+.bt .record-links a {background:white;color:#22594b;border:1px solid #dfe7df;border-radius:20px;padding:8px 13px;font-weight:600;font-size:13px}
+.bt .record-links a[aria-current] {background:#164f42;color:white}
+.bt-record {background:white;min-width:0;border:1px solid #e5e9e3;border-radius:20px;padding:clamp(12px,2vw,28px);overflow-wrap:anywhere;--bs-primary:#164f42}
+.bt-record .page-body {padding:0}
+.bt-record .container {max-width:100%;margin-top:0!important;padding:0}
+.bt-record :is(h1,h2,h3,h4) {font:normal clamp(23px,2.4vw,36px)/1.2 Georgia;color:#193730}
+.bt-record :is(.btn-primary,.btn-success,.btn-dark) {--bs-btn-bg:#164f42;--bs-btn-border-color:#164f42;--bs-btn-hover-bg:#103d33}
+.bt-record :is(.form-control,.form-select,.btn,.card) {border-radius:11px}
+.bt-record :is(.form-control,.form-select):focus {border-color:#397e65;box-shadow:0 0 0 3px #397e6520}
+.bt-record .table-responsive {overflow:auto}
+.bt-record .row>* {min-width:0}
+.bt-record .btn {white-space:normal}
+@media(max-width:480px){.bt header{gap:7px}.bt-record{font-size:13px}.bt-record .page-body{padding:0}}

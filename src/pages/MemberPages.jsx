@@ -22,7 +22,8 @@ const empty={name:"",year:"",place:"",story:"",parents:[]};
 export default function MemberPages({tree,onLogout}){
   const {user}=useContext(AuthContext);
   const {own,shared,error,setError,pending}=useTrees(user);
-  const {search}=useLocation();
+  const {search,key}=useLocation();
+  const [section,setSection]=useState("Family tree");
   const [busy,setBusy]=useState(false);
   const name=user.displayName || user.email?.split("@")[0] || "Member";
   async function save(changes){
@@ -37,9 +38,9 @@ export default function MemberPages({tree,onLogout}){
       return false;
     } finally {setBusy(false);}
   }
-  return <MemberShell owner={tree && shared.find(t=>t.id===new URLSearchParams(search).get("owner"))?.id} title={tree?"Family tree":"Private space"} name={name} onLogout={onLogout}>
+  return <MemberShell owner={tree && shared.find(t=>t.id===new URLSearchParams(search).get("owner"))?.id} title={tree?section:"Private space"} name={name} onLogout={onLogout}>
     {error && <p role="alert">{error}</p>}
-    {tree ? own && !(pending && new URLSearchParams(search).has("owner")) ? <FamilyTree key={search} own={own} shared={shared} save={save} busy={busy} uid={user.uid}/> : !error && <p>Loading tree…</p>
+    {tree ? own && !(pending && new URLSearchParams(search).has("owner")) ? <FamilyTree key={key} onSection={setSection} own={own} shared={shared} save={save} busy={busy} uid={user.uid}/> : !error && <p>Loading tree…</p>
       : <Space user={user} name={name} own={own}/>}
   </MemberShell>;
 }
@@ -73,7 +74,7 @@ export function Space({user,name,own}){
   </>;
 }
 
-export function FamilyTree({own,shared,save,busy,uid,now=new Date(),initialTimeline=false,previewMemories,initialVault=false,initialLegacy=false,previewCapsules,initialMap=false}){
+export function FamilyTree({onSection,own,shared,save,busy,uid,now=new Date(),initialTimeline=false,previewMemories,initialVault=false,initialLegacy=false,previewCapsules,initialMap=false}){
   const [params,setParams]=useSearchParams();
   const view=params.get("view");
   if(view==="journey")initialMap={journey:{play:true}};
@@ -125,6 +126,9 @@ export function FamilyTree({own,shared,save,busy,uid,now=new Date(),initialTimel
     setLegacy(null);setTimeline(false);setVault({person,selected});
     document.querySelector(".bt main")?.scrollTo(0,0);
   }
+  useEffect(()=>{
+    if(!map)onSection?.(timeline?"Timeline":vault?"Memory vault":legacy!==null?"Time capsules":"Family tree");
+  },[map,timeline,vault,legacy,onSection]);
   const editable=current===own && !source;
   if(source && current===own) return <button onClick={()=>{setParams({});}}>Shared tree unavailable. Return to my tree</button>;
   const people=current.people, rows=generations(people);
@@ -153,7 +157,7 @@ export function FamilyTree({own,shared,save,busy,uid,now=new Date(),initialTimel
   return <>
     <div className="tree-top">
       <div><h1>{editable?"My family":"Shared family tree"}</h1><p>{people.length} {people.length===1?"person":"people"} · {rows.length} {rows.length===1?"generation":"generations"} · {editable?own.viewers.length?"Shared":"Private":"View only"}</p></div>
-      {shared.length>0 && <select aria-label="Choose tree" value={current.id||""} onChange={e=>{setParams(e.target.value?{owner:e.target.value}:{});}}><option value="">My tree</option>{shared.map(t=><option key={t.id} value={t.id}>{t.people[0].name} · Shared</option>)}</select>}
+      {shared.length>0 && <select aria-label="Choose tree" value={current.id||""} onChange={e=>{setParams({view:view||"tree",...(e.target.value?{owner:e.target.value}:{})});}}><option value="">My tree</option>{shared.map(t=><option key={t.id} value={t.id}>{t.people[0].name} · Shared</option>)}</select>}
       {editable && <><button onClick={()=>setSharing(!sharing)}><Share2/>Share</button>
         {!map && !timeline && !vault && legacy===null && <button className="solid" disabled={busy||uploading} onClick={()=>{warn("");setDraft({...empty,id:crypto.randomUUID(),parents:[]});requestAnimationFrame(()=>document.querySelector(".person")?.scrollIntoView({block:"nearest"}));}}><Plus/>Add person</button>}</>}
     </div>
@@ -165,10 +169,13 @@ export function FamilyTree({own,shared,save,busy,uid,now=new Date(),initialTimel
       </form>
       {own.viewers.map(id=><div key={id} className="share-line">{id}<button disabled={busy} onClick={()=>save({viewers:own.viewers.filter(v=>v!==id)})}>Revoke</button></div>)}
     </section>}
-    <div className="tree-tabs"><button aria-pressed={!map&&!timeline&&!vault&&legacy===null} onClick={()=>{setMap(null);setLegacy(null);setVault(null);setTimeline(false);}}><TreeDeciduous/>Tree</button><button aria-pressed={!!timeline} onClick={()=>showTimeline()}><CalendarDays/>Timeline</button><button aria-pressed={!!vault} onClick={()=>openVault()}><Archive/>Memory vault</button><button aria-pressed={legacy!==null} onClick={()=>openLegacy()}><Hourglass/>Legacy</button><button aria-pressed={!!map} onClick={()=>openMap()}><Globe2/>World map</button></div>
+    <div className="tree-tabs">
+      {[[TreeDeciduous,"tree","Tree"],[CalendarDays,"timeline","Timeline"],[Archive,"vault","Memory vault"],[Hourglass,"legacy","Time capsules"],[Globe2,"map","World map"]].map(([Icon,id,label])=>
+        <button key={id} aria-pressed={id===(map?"map":timeline?"timeline":vault?"vault":legacy!==null?"legacy":"tree")} onClick={()=>setParams({view:id,...(source?{owner:source}:{})})}>{React.createElement(Icon)}{label}</button>)}
+    </div>
     {envelopes?.owner===owner && envelopes.error && <p role="alert">Could not load time capsules. Check account access.</p>}
     {feed?.owner===owner && feed.error && <p role="alert">Could not load the vault. Check permissions and reload.</p>}
-    {map ? <React.Suspense fallback={<p>Loading world map…</p>}><FamilyMap key={owner} tree={current} editable={editable} busy={busy} save={save} memories={memories} choose={choose} openVault={openVault} showTimeline={showTimeline} now={now} start={map}/></React.Suspense> : legacy!==null ? <Legacy key={owner} uid={owner} people={people} items={capsules} person={legacy} editable={editable} choose={choose} now={now} viewAll={()=>openLegacy()}/> : vault ? <Vault openMap={openMap} openLegacy={openLegacy} capsules={capsules} key={owner} uid={owner} people={people} items={memories} editable={editable} choose={choose} now={now} open={openVault} {...vault}/> : timeline ? <Timeline openMap={openMap} focusedId={timeline} memories={memories} openVault={openVault} key={source} tree={current} editable={editable} busy={busy} save={save} now={now} choose={choose}/> : <>
+    {map ? <React.Suspense fallback={<p>Loading world map…</p>}><FamilyMap onSection={onSection} key={owner} tree={current} editable={editable} busy={busy} save={save} memories={memories} choose={choose} openVault={openVault} showTimeline={showTimeline} now={now} start={map}/></React.Suspense> : legacy!==null ? <Legacy key={owner} uid={owner} people={people} items={capsules} person={legacy} editable={editable} choose={choose} now={now} viewAll={()=>openLegacy()}/> : vault ? <Vault openMap={openMap} openLegacy={openLegacy} capsules={capsules} key={owner} uid={owner} people={people} items={memories} editable={editable} choose={choose} now={now} open={openVault} {...vault}/> : timeline ? <Timeline openMap={openMap} focusedId={timeline} memories={memories} openVault={openVault} key={source} tree={current} editable={editable} busy={busy} save={save} now={now} choose={choose}/> : <>
     <div className="tree-grid">
       <section className="tree-board">
         <div className="tree-tools"><TreeDeciduous/>Generations<button aria-label="Zoom out" onClick={()=>setZoom(Math.max(.4,scale-.2))}><Minus/></button><button onClick={()=>setZoom(zoom===null?1:null)}>{Math.round(scale*100)}%</button><button aria-label="Zoom in" onClick={()=>setZoom(Math.min(2,scale+.2))}><Plus/></button></div>

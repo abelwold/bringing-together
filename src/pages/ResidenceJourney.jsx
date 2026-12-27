@@ -36,7 +36,7 @@ const [editingResidence, setEditingResidence] = useState(null);
       setFilteredResidences(residences);
     } else {
       const filtered = residences.filter(res =>
-        res.members.includes(selectedMember)
+        res.members?.includes(selectedMember)
       );
       setFilteredResidences(filtered);
     }
@@ -50,8 +50,9 @@ const [editingResidence, setEditingResidence] = useState(null);
   return (
 
   <div className="page-body">
-    <div style={{ padding: "2rem", backgroundColor: "#111", color: "#fff", minHeight: "100vh" }}>
-      <h2 style={{ color: "#facc15", marginBottom: "1rem" }}>🚚 The Road We Took</h2>
+    <div>
+      <h2>Residence history</h2>
+      {!current && <p>No homes to show. Use Add residence to record a move.</p>}
 
       {/* Filter */}
       <div style={{ marginBottom: "1.5rem" }}>
@@ -78,7 +79,7 @@ const [editingResidence, setEditingResidence] = useState(null);
   style={{
     display: "flex",
     gap: "20px",
-    backgroundColor: "#2a2a2a",
+    backgroundColor: "#f6f7f3",
     padding: "20px",
     borderRadius: "10px",
     alignItems: "flex-start",
@@ -88,11 +89,11 @@ const [editingResidence, setEditingResidence] = useState(null);
 >
   {/* LEFT: Residence Details */}
   <div style={{ flex: "1 1 60%" }}>
-    <h2 style={{ color: "#facc15" }}>{current.location}</h2>
+    <h2 style={{ color: "#164f42" }}>{current.location}</h2>
     <p>{current.description}</p>
     <p><strong>From:</strong> {current.from}</p>
     <p><strong>To:</strong> {current.to || "Present"}</p>
-    <p><strong>Family Members:</strong> {current.members.join(", ")}</p>
+    <p><strong>Family Members:</strong> {current.members?.join(", ")}</p>
   </div>
 
   {/* RIGHT: Image (if exists) */}
@@ -119,7 +120,7 @@ const [editingResidence, setEditingResidence] = useState(null);
   style={{
     padding: "8px 16px",
     marginRight: "10px",
-    backgroundColor: "#333",
+    backgroundColor: "#164f42",
     color: "#fff",
     borderRadius: "4px",
     border: "1px solid #555",
@@ -136,7 +137,7 @@ const [editingResidence, setEditingResidence] = useState(null);
   }}
   style={{
     padding: "8px 16px",
-    backgroundColor: "#550000",
+    backgroundColor: "#923c33",
     color: "#fff",
     borderRadius: "4px",
     border: "1px solid #a00",
@@ -167,7 +168,7 @@ const [editingResidence, setEditingResidence] = useState(null);
           disabled={currentIndex === 0}
           style={{
             padding: "10px 20px",
-            backgroundColor: "#333",
+            backgroundColor: "#164f42",
             color: "#fff",
             border: "1px solid #555",
             borderRadius: "6px",
@@ -180,10 +181,10 @@ const [editingResidence, setEditingResidence] = useState(null);
   setDirection(1);
   setCurrentIndex(i => Math.min(filteredResidences.length - 1, i + 1));
 }}
-          disabled={currentIndex === filteredResidences.length - 1}
+          disabled={!current || currentIndex === filteredResidences.length - 1}
           style={{
             padding: "10px 20px",
-            backgroundColor: "#333",
+            backgroundColor: "#164f42",
             color: "#fff",
             border: "1px solid #555",
             borderRadius: "6px",

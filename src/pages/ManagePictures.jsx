@@ -1,3 +1,4 @@
+import {useMemberNames} from "../useMemberNames";
 import { records } from "../private";
 import { useState } from 'react';
 import React from 'react';
@@ -15,6 +16,7 @@ import { toast } from 'react-toastify';
 
 
 function ManagePictures() {
+  const people=useMemberNames();
   const [pictures, setPictures] = useState([]);
 
 const user = getAuth().currentUser;
@@ -88,11 +90,7 @@ useEffect(() => {
           onChange={(e) => setFilter(e.target.value)}
         >
           <option value="All">All</option>
-          <option value="Father">Father</option>
-          <option value="Mother">Mother</option>
-          <option value="Winta">Winta</option>
-          <option value="Abel">Abel</option>
-          <option value="Hiyab">Hiyab</option>
+          {[...new Set([...people,...pictures.map(p=>p.takenBy).filter(Boolean)])].map(name=><option key={name}>{name}</option>)}
         </select>
       </div>
 
@@ -226,11 +224,7 @@ await updateDoc(doc(db, 'pictures', editData.id), updatePayload);
                         value={editData.takenBy}
                         onChange={(e) => setEditData({ ...editData, takenBy: e.target.value })}
                       >
-                        <option value="Father">Father</option>
-                        <option value="Mother">Mother</option>
-                        <option value="Winta">Winta</option>
-                        <option value="Abel">Abel</option>
-                        <option value="Hiyab">Hiyab</option>
+                        {people.map(name=><option key={name}>{name}</option>)}
                       </select>
                     </div>
                     <div className="mb-3">

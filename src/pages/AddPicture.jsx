@@ -1,3 +1,4 @@
+import {useMemberNames} from "../useMemberNames";
 import {uploadsEnabled} from "../uploads";
 import { memberId } from "../private";
 import { useState } from 'react';
@@ -8,6 +9,7 @@ import { app } from '../firebase'; // adjust path if different
 import { getAuth } from 'firebase/auth';
 
 function AddPicture() {
+  const people=useMemberNames();
   const [formData, setFormData] = useState({
     title: '',
     category: '',
@@ -94,11 +96,7 @@ const user = auth.currentUser;
           <label className="form-label">Uploaded By</label>
           <select name="takenBy" className="form-select" value={formData.takenBy} onChange={handleChange} required>
             <option value="">Select person</option>
-            <option value="Father">Father</option>
-            <option value="Mother">Mother</option>
-            <option value="Winta">Winta</option>
-            <option value="Abel">Abel</option>
-            <option value="Hiyab">Hiyab</option>
+            {people.map(name=><option key={name}>{name}</option>)}
           </select>
         </div>
 

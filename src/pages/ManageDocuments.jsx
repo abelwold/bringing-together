@@ -1,3 +1,4 @@
+import {useMemberNames} from "../useMemberNames";
 import {uploadsEnabled} from "../uploads";
 import { records, memberId } from "../private";
 import React, { useState, useEffect } from 'react';
@@ -12,9 +13,10 @@ const db = getFirestore(app);
 const storage = getStorage(app);
 
 const categories = ['ID', 'Certificate', 'Resume', 'Official', 'Other'];
-const people = ['Father', 'Mother', 'Winta', 'Abel', 'Hiyab'];
+
 
 function ManageDocuments() {
+  const people=useMemberNames();
   const [documents, setDocuments] = useState([]);
   const [filteredDocs, setFilteredDocs] = useState([]);
   const [search, setSearch] = useState('');

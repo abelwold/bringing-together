@@ -92,9 +92,10 @@ function Editor({tree,save,initial,close,memories,busy}){
   </section>;
 }
 
-export default function FamilyMap({tree,save,editable,busy,memories,choose,openVault,showTimeline,start,now}){
+export default function FamilyMap({onSection,tree,save,editable,busy,memories,choose,openVault,showTimeline,start,now}){
   const [filters,setFilters]=useState({person:start.person||"",memory:start.memory||"",type:"",year:""});
   const [journey,setJourney]=useState(start.journey||null);
+  useEffect(()=>{onSection?.(journey?"Family journey":"World map");},[journey,onSection]);
   const [selected,setSelected]=useState(start.id||"");
   const [editing,setEditing]=useState(null);
   const items=matchingPlaces(tree.events||[],filters);

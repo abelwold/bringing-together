@@ -1,3 +1,4 @@
+import {useMemberNames} from "../useMemberNames";
 import {uploadsEnabled} from "../uploads";
 import { memberId } from "../private";
 import { useState } from 'react';
@@ -8,6 +9,7 @@ import { getAuth } from 'firebase/auth';
 import { app } from '../firebase';
 
 function AddDocument() {
+  const people=useMemberNames();
   const [formData, setFormData] = useState({
     title: '',
     category: '',
@@ -127,11 +129,7 @@ const auth = getAuth(app);
             required
           >
             <option value="">Select person</option>
-            <option value="Father">Father</option>
-            <option value="Mother">Mother</option>
-            <option value="Winta">Winta</option>
-            <option value="Abel">Abel</option>
-            <option value="Hiyab">Hiyab</option>
+            {people.map(name=><option key={name}>{name}</option>)}
           </select>
         </div>
 
@@ -145,11 +143,7 @@ const auth = getAuth(app);
             required
           >
             <option value="">Select owner</option>
-            <option value="Father">Father</option>
-            <option value="Mother">Mother</option>
-            <option value="Winta">Winta</option>
-            <option value="Abel">Abel</option>
-            <option value="Hiyab">Hiyab</option>
+            {people.map(name=><option key={name}>{name}</option>)}
           </select>
         </div>
 

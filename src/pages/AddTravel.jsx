@@ -108,20 +108,7 @@ console.log("countries length:", countries.length);
 
         <div className="mb-3">
           <label className="form-label">Traveler</label>
-          <select
-            name="traveler"
-            className="form-select"
-            value={formData.traveler}
-            onChange={handleChange}
-            required
-          >
-            <option value="">Select person</option>
-            <option value="Father">Father</option>
-            <option value="Mother">Mother</option>
-            <option value="Winta">Winta</option>
-            <option value="Abel">Abel</option>
-            <option value="Hiyab">Hiyab</option>
-          </select>
+          <input className="form-control" name="traveler" placeholder="Traveler name" value={formData.traveler} onChange={handleChange} required />
         </div>
 
         <div className="mb-3">

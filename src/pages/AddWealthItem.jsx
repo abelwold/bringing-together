@@ -1,3 +1,4 @@
+import {useMemberNames} from "../useMemberNames";
 import {uploadsEnabled} from "../uploads";
 import { memberId } from "../private";
 // /pages/AddWealthItem.jsx
@@ -8,6 +9,7 @@ import { app } from '../firebase';
 import { v4 as uuidv4 } from 'uuid';
 
 const AddWealthItem = () => {
+  const people=useMemberNames();
   const db = getFirestore(app);
   const storage = getStorage(app);
   const [formData, setFormData] = useState({
@@ -15,7 +17,7 @@ const AddWealthItem = () => {
     type: 'House',
     value: '',
     currency: 'USD',
-    ownership: 'Both',
+    ownership: 'Shared',
     source: 'Bought',
     status: 'Owned',
     location: '',
@@ -59,7 +61,7 @@ const AddWealthItem = () => {
         type: 'House',
         value: '',
         currency: 'USD',
-        ownership: 'Both',
+        ownership: 'Shared',
         source: 'Bought',
         status: 'Owned',
         location: '',
@@ -113,12 +115,7 @@ const AddWealthItem = () => {
           <div className="mb-3 col-md-4">
             <label className="form-label">Ownership</label>
             <select name="ownership" className="form-select" value={formData.ownership} onChange={handleChange}>
-              <option value="Father">Father</option>
-              <option value="Mother">Mother</option>
-              <option value="Both">Both</option>
-              <option value="Winta">Winta</option>
-              <option value="Abel">Abel</option>
-              <option value="Hiyab">Hiyab</option>
+              {people.map(name=><option key={name}>{name}</option>)}
               <option value="Shared">Shared</option>
             </select>
           </div>

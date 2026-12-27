@@ -1,3 +1,4 @@
+import {useMemberNames} from "../useMemberNames";
 import { memberId } from "../private";
 import React, { useState } from "react";
 import {
@@ -8,11 +9,12 @@ import {
 } from "firebase/firestore";
 import { app } from "../firebase";
 
-const familyMembers = ["Father", "Mother", "Abel", "Winta", "Hiyab"];
+
 
 
 
 export default function AddResidence() {
+  const people=useMemberNames();
   const [form, setForm] = useState({
     members: [],
     familyActivities: [],
@@ -99,7 +101,7 @@ const removeActivity = (index) => {
         <div className="mb-3">
           <label className="form-label">Who lived here?</label>
           <div className="d-flex flex-wrap gap-2">
-            {familyMembers.map((name) => (
+            {people.map((name) => (
               <button
                 type="button"
                 key={name}

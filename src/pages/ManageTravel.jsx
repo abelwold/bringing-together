@@ -119,11 +119,7 @@ const sorted = filtered.sort((a, b) => {
           </Form.Select>
           <Form.Select value={personFilter} onChange={(e) => setPersonFilter(e.target.value)}>
             <option value="All">All Travelers</option>
-            <option value="Father">Father</option>
-            <option value="Mother">Mother</option>
-            <option value="Winta">Winta</option>
-            <option value="Abel">Abel</option>
-            <option value="Hiyab">Hiyab</option>
+            {[...new Set(travels.map(t=>t.traveler).filter(Boolean))].map(name=><option key={name}>{name}</option>)}
           </Form.Select>
           <Form.Select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)}>
             <option value="All">All Types</option>
@@ -213,13 +209,7 @@ const sorted = filtered.sort((a, b) => {
                 <Col md={6}>
                   <Form.Group>
                     <Form.Label>Traveler</Form.Label>
-                    <Form.Select value={editForm.traveler} onChange={(e) => setEditForm({ ...editForm, traveler: e.target.value })}>
-                      <option value="Father">Father</option>
-                      <option value="Mother">Mother</option>
-                      <option value="Winta">Winta</option>
-                      <option value="Abel">Abel</option>
-                      <option value="Hiyab">Hiyab</option>
-                    </Form.Select>
+                    <Form.Control required value={editForm.traveler || ""} onChange={e=>setEditForm({...editForm,traveler:e.target.value})}/>
                   </Form.Group>
                 </Col>
                 <Col md={6}>

@@ -19,7 +19,7 @@ const sections = [
   ["Family", [[LayoutGrid,"Overview","/"],[TreeDeciduous,"Family tree","/tree"],[BookOpen,"Timeline","/tree?view=timeline"],[Archive,"Memory vault","/tree?view=vault"],[Hourglass,"Time capsules","/tree?view=legacy"],[Globe2,"World map","/tree?view=map"],[Play,"Family journey","/tree?view=journey"]]],
   ["My space", [[Images,"My album","/pictures/manage"],[Plane,"Travel","/travel/manage"],[FileText,"Documents","/manage-document"]]],
   ["Money", [[Wallet,"Income & expenses","/finance/view"],[Landmark,"My wealth","/wealth/timeline"]]],
-  ["Explore", [[House,"My homes","/residence-journey"],[Compass,"Family explorer","/explore"]]]
+  ["Explore", [[House,"My homes","/residence-journey"],[Compass,"Travel insights","/explore"]]]
 ];
 const dayKey = date => [date.getFullYear(), ...[date.getMonth()+1,date.getDate()].map(n=>String(n).padStart(2,"0"))].join("-");
 const format = (date, options) => date.toLocaleDateString("en-US", options);
@@ -127,7 +127,7 @@ export function Overview({ tree,shared=[],select,memories,capsules,familyError,d
             {dates.map(({next,title,kind,members,years})=><Link className="bt-row" key={kind+members[0].id} to={link("tree",{person:members[0].id})}>
               <time>{format(new Date(next+"T12:00"),{month:"short"})}<b>{next.slice(-2)}</b></time>
               {members[0].photo && <img className="bt-face" src={members[0].photo} alt=""/>}
-              <div><b>{title}</b>{kind==="Birth"?"Birthday · Turns "+years:"Anniversary · "+years+" years"}</div><ChevronRight/>
+              <div><b title={title}>{title}</b>{kind==="Birth"?"Birthday · Turns "+years:"Anniversary · "+years+" years"}</div><ChevronRight/>
             </Link>)}
             {!dates.length && <p>{tree?"Birthdays and anniversaries from the tree will appear here.":"Waiting for family dates…"}</p>}
           </section>
@@ -184,7 +184,7 @@ export function MemberShell({owner,name,onLogout,title="Overview",children}) {
         <b>{title}</b>
         <div className="bt-add">
           <button aria-expanded={panel==="add"} onClick={()=>setPanel(panel==="add"?"":"add")}>{panel==="add"?<X/>:<Plus/>} Add new</button>
-          {panel==="add" && <div>{actions.map(([Icon,label,to])=><Link key={to} to={to}>{React.createElement(Icon)}{label}</Link>)}</div>}
+          {panel==="add" && <div>{actions.map(([Icon,label,to])=><Link key={to} to={to} onClick={close}>{React.createElement(Icon)}{label}</Link>)}</div>}
         </div>
         <Link className="bt-avatar" aria-label="Private space" to="/space">{name.trim().split(/\s+/).slice(0,2).map(n=>n[0]).join("").toUpperCase()}</Link>
       </header>
