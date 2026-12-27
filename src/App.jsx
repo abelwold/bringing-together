@@ -8,6 +8,7 @@ import PrivateRoute from "./components/PrivateRoute";
 
 import Home, {MemberShell} from "./pages/Home";
 import "./App.css";
+import "./styles/auth.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";

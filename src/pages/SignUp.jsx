@@ -1,3 +1,4 @@
+import {TreeDeciduous} from "lucide-react";
 import {googleLogin,saveProfile} from "../profile";
 import React, { useState } from "react";
 import {
@@ -90,7 +91,7 @@ function SignUp() {
     <div className="login-shell">
       <div className="login-left d-none d-lg-flex">
         <div className="login-left-inner">
-          <div className="login-badge">Bringing Together</div>
+          
           <h1 className="login-hero-title">Create your family space</h1>
           <p className="login-hero-sub">
             Keep travels, documents, memories, and finances organized in one secure place
@@ -101,11 +102,7 @@ function SignUp() {
       <div className="login-right">
         <div className="login-card shadow-sm">
           <div className="text-center mb-3">
-            <img
-              src="/images/bringing_together_logo_transparent.png"
-              alt="Logo"
-              className="login-logo"
-            />
+            <div className="login-brand"><span><TreeDeciduous aria-hidden="true"/></span>Bringing Together</div>
             <div className="fw-semibold fs-4 mb-1">Create account</div>
             <div className="text-muted small">It only takes a minute</div>
           </div>
@@ -187,7 +184,7 @@ function SignUp() {
 
           <div className="d-flex gap-2 mb-3">
             <button
-              className="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2"
+              className="btn btn-outline-dark w-100 d-flex align-items-center justify-content-center gap-2"
               disabled={loading} onClick={handleSocialSignup}
             >
               <FaGoogle /> Google

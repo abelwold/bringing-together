@@ -1,3 +1,4 @@
+import {TreeDeciduous} from "lucide-react";
 import {googleLogin} from "../profile";
 import React, { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -50,7 +51,7 @@ function Login() {
     <div className="login-shell">
       <div className="login-left d-none d-lg-flex">
         <div className="login-left-inner">
-          <div className="login-badge">Bringing Together</div>
+          
           <h1 className="login-hero-title">Your family, in one place.</h1>
           <p className="login-hero-sub">
             Revisit past trips, browse family photos and keep important documents close at hand.
@@ -61,11 +62,7 @@ function Login() {
       <div className="login-right">
         <div className="login-card shadow-sm">
           <div className="text-center mb-3">
-            <img
-              src="/images/bringing_together_logo_transparent.png"
-              alt="Bringing Together"
-              className="login-logo"
-            />
+            <div className="login-brand"><span><TreeDeciduous aria-hidden="true"/></span>Bringing Together</div>
             <h2 className="fw-semibold fs-4 mb-1">Welcome back</h2>
             <div className="text-muted small">Sign in to continue</div>
           </div>
